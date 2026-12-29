@@ -205,6 +205,11 @@ mc.send_angle(1, 40, 20)
 
 - **Return value**: `list` List of floating points of all degrees
 
+#### `get_radians()`
+
+- **function:** Get the radians of all joints
+- **Return value**: `list` a float list of all radians
+
 #### `send_angle(id, degree, speed)`
 
 - **function:** send one degree of joint to robot arm
@@ -231,6 +236,21 @@ mc.send_angle(1, 40, 20)
   - `angles`: a list of degree value(`List[float]`), length 6
   - `speed`: (`int`) 1 ~ 100
 - **Return value:** 
+  - `1`: complete
+
+#### `send_radians(radians, speed)`
+
+- **function:** Send all radians to all joints of the robotic arm
+- **Parameters:**
+  - `radians`: a list of radian values (`List[float]`), length 6
+  - `speed`: (`int`) 1 ~ 100
+- **Return value:**
+  - `1`: complete
+
+#### `go_home()`
+
+- **function:** Control the robotic arm to return to the zero position
+- **Return value:**
   - `1`: complete
 
 #### `get_coords()`
@@ -278,6 +298,13 @@ mc.send_angle(1, 40, 20)
   - `1` - stopped
   - `0` - not stop
   - `-1` - error
+
+#### `wait(t)`
+
+- **function:** Wait for the specified time
+- **Parameters:**
+  - `t`: waiting time, unit: seconds
+- **Return value:** The current robot instance
 
 #### `sync_send_angles(angles, speed, timeout=15)`
 
@@ -810,6 +837,14 @@ mc.send_angle(1, 40, 20)
 - **function**: Initialize gripper
 - **Return value**: 
   - `1`: complete
+
+#### `is_torque_gripper()`
+
+- **Function**: Determines if the gripper is a force-controlled gripper type
+- **Return Value**:
+  - `1`: Force-controlled gripper
+  - `0`: Non-force-controlled gripper
+  - `-1`: Unknown gripper type or failed firmware version read
 
 ### 11. Set bottom IO input/output status
 

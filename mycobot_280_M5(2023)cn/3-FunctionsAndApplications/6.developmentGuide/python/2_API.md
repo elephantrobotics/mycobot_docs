@@ -34,7 +34,12 @@ mc.send_angle(1, 40, 20)
 - **功能:** 获取 M5 版本的basic固件版本
 - **返回值：** `float` 固件版本
 
-#### 1.3 `get_error_information()`
+#### 1.3 `get_modify_version()`
+
+- **功能:** 检查机器人更正版本
+- **返回值：** 更正版本号
+
+#### 1.4 `get_error_information()`
 
 - **功能:** 获取机器人错误信息
 
@@ -45,9 +50,26 @@ mc.send_angle(1, 40, 20)
   - 32：运动学逆解无解。
   - 33～34：直线运动无相邻解。
 
-#### 1.4 `clear_error_information()`
+#### 1.5 `clear_error_information()`
 
 - **功能:** 清除机器人错误信息
+
+#### 1.6 `clear_queue()`
+
+- **功能:** 清空队列数据
+- **返回值：** 1
+
+#### 1.7 `check_async_or_sync()`
+
+- **功能:** 检查当前为同步还是异步
+- **返回值：**
+  - `1`: 同步
+  - `0`: 异步
+
+#### 1.8 `get_reboot_count()`
+
+- **功能:** 获取机器重启次数（从烧录固件后开始计算）
+- **返回值：** `int` 重启次数
 
 ### 2. 机器人整体运行状态
 
@@ -80,7 +102,7 @@ mc.send_angle(1, 40, 20)
 - **返回值：**
 - `1` - 释放完成。
 
-#### 2.5 `focus_servos(servo_id)`
+#### 2.5 `focus_servo(servo_id)`
 
 - **功能:** 单个舵机上电
 
@@ -172,7 +194,17 @@ mc.send_angle(1, 40, 20)
 - **功能：** 获取所有关节的度数
 - **返回值**：`list`所有度数的浮点列表
 
-#### 3.2 `send_angle(id, degree, speed)`
+#### 3.2 `get_angles_plan()`
+
+- **功能：** 获取所有关节的规划角度
+- **返回值**：`list`所有度数的浮点列表
+
+#### 3.3 `get_radians()`
+
+- **功能：** 获取所有关节的弧度
+- **返回值**：`list`所有弧度的浮点列表
+
+#### 3.4 `send_angle(id, degree, speed)`
 
 - **功能：** 向机械臂发送一个关节度数
 - **参数：**
@@ -215,7 +247,7 @@ mc.send_angle(1, 40, 20)
 - **Return value:** 
   - `1`: 完成
 
-#### 3.3 `send_angles(angles, speed)`
+#### 3.5 `send_angles(angles, speed)`
 
 - **功能：** 将所有角度发送到机械臂的所有关节
 - **参数：**
@@ -224,12 +256,32 @@ mc.send_angle(1, 40, 20)
 - **Return value:** 
   - `1`: 完成
 
-#### 3.4 `get_coords()`
+#### 3.6 `send_radians(radians, speed)`
+
+- **功能：** 将所有弧度发送到机械臂的所有关节
+- **参数：**
+  - `radians`：弧度值列表（`List[float]`），长度 6
+  - `speed`：（`int`）1 ~ 100
+- **Return value:**
+  - `1`: 完成
+
+#### 3.7 `go_home()`
+
+- **功能：** 控制机械臂回到零位
+- **返回值:**
+  - `1`: 完成
+
+#### 3.8 `get_coords()`
 
 - **功能：** 从基于基准的坐标系获取机械臂坐标
 - **返回值：** 坐标浮点列表：[x, y, z, rx, ry, rz]
 
-#### 3.5 `send_coord(id, coord, speed)`
+#### 3.9 `get_coords_plan()`
+
+- **功能：** 从基于基准的坐标系获取机械臂规划坐标
+- **返回值：** 坐标浮点列表：[x, y, z, rx, ry, rz]
+
+#### 3.10 `send_coord(id, coord, speed)`
 
 - **功能：** 向机械臂发送一个坐标
 - **参数：**
@@ -271,7 +323,7 @@ mc.send_angle(1, 40, 20)
 - **Return value:** 
   - `1`: 完成
 
-#### 3.6 `send_coords(coords, speed, mode)`
+#### 3.11 `send_coords(coords, speed, mode)`
 
 - **功能：**：发送整体坐标和姿态，将机械臂头部从原点移动到您指定的点
 - **参数：**
@@ -281,7 +333,7 @@ mc.send_angle(1, 40, 20)
 - **Return value:** 
   - `1`: 完成
 
-#### 3.7 `pause()`
+#### 3.12 `pause()`
 
 - **功能:** 控制指令暂停核心并停止所有运动指令
 - **返回值**:
@@ -289,7 +341,14 @@ mc.send_angle(1, 40, 20)
   - `0` - 没有停止
   - `-1` - 错误
 
-#### 3.8 `sync_send_angles(angles, speed, timeout=15)`
+#### 3.13 `wait(t)`
+
+- **功能：** 等待指定时间
+- **参数：**
+  - `t`：等待时间，单位秒
+- **返回值：** 当前机械臂实例
+
+#### 3.14 `sync_send_angles(angles, speed, timeout=15)`
 
 - **功能：** 同步状态下发送角度，到达目标点后返回
 - **参数：**
@@ -299,7 +358,7 @@ mc.send_angle(1, 40, 20)
 - **返回值：**
 - `1`：完成
 
-#### 3.9 `sync_send_coords(coords, speed，mode=0，timeout=15)`
+#### 3.15 `sync_send_coords(coords, speed，mode=0，timeout=15)`
 
 - **功能：** 同步状态下发送坐标，到达目标点后返回
 - **参数：**
@@ -310,13 +369,13 @@ mc.send_angle(1, 40, 20)
 - **返回值：**
 - `1`：完成
 
-#### 3.10 `get_angles_coords()`
+#### 3.16 `get_angles_coords()`
 
 - **功能：** 获取关节角度和坐标
 
 - **返回值：** 一个长度为12的列表，前六位为角度信息，后六位为坐标信息。
 
-#### 3.11 `is_paused()`
+#### 3.17 `is_paused()`
 
 - **功能:** 检查程序是否暂停移动命令
 - **返回值:**
@@ -324,13 +383,13 @@ mc.send_angle(1, 40, 20)
   - `0` - 没有暂停
   - `-1` - 错误
 
-#### 3.12 `resume()`
+#### 3.18 `resume()`
 
 - **功能:** 恢复机器人运动并完成上一个命令
 - **返回值:**
   - `1` - 完成
 
-#### 3.13 `stop()`
+#### 3.19 `stop()`
 
 - **功能:** 停止机器人运动
 - **返回值**:
@@ -338,7 +397,7 @@ mc.send_angle(1, 40, 20)
   - `0` - 没有停止
   - `-1` - 错误
 
-#### 3.14 `is_in_position(data, flag)`
+#### 3.20 `is_in_position(data, flag)`
 
 - **功能** : 判断是否在某个位置。
 - **参数：**
@@ -351,7 +410,7 @@ mc.send_angle(1, 40, 20)
 - `0` - 未到达
 - `-1 ` - 错误
 
-#### 3.15 `is_moving()`
+#### 3.21 `is_moving()`
 
 - **功能:** 判断机器人是否运动
 - **返回值:**
@@ -359,20 +418,45 @@ mc.send_angle(1, 40, 20)
   - `0` 未运动
   - `-1` 错误
 
-#### 3.16 `angles_to_coords(angles)`
+#### 3.22 `angles_to_coords(angles)`
 
 - **功能** : 将角度转为坐标。
 - **参数：**
   - `angles`：`list` 所有角度的浮点列表。
 - **返回值**: `list` 所有坐标的浮点列表。
 
-#### 3.17 `solve_inv_kinematics(target_coords, current_angles)`
+#### 3.23 `solve_inv_kinematics(target_coords, current_angles)`
 
 - **功能** : 将坐标转为角度。
 - **参数：**
   - `target_coords`: `list` 所有坐标的浮点列表。
   - `current_angles`: `list` 所有角度的浮点列表，机械臂当前角度
 - **返回值**: `list` 所有角度的浮点列表。
+
+#### 3.24 `drag_start_record()`
+
+- **功能** : 开始轨迹录制。
+- **返回值**: `int` 录制队列长度。
+
+#### 3.25 `drag_end_record()`
+
+- **功能** : 结束轨迹录制。
+- **返回值**: `int` 录制队列长度。
+
+#### 3.26 `drag_get_record_data()`
+
+- **功能** : 获取录制轨迹。此接口可匹配`drag_get_record_len`接口使用，如果队列长度为0，则返回-1.
+- **返回值**: `list` 各关节的电位值（编码器值）和动作速度列表。eg: `[[J1_encoder,J2_encoder,J3_encoder,J4_encoder, J5_encoder, J6_encoder],[J1_run_speed, J2_run_speed, J3_run_speed, J4_run_speed, J5_run_speed, J6_run_speed]]`
+
+#### 3.27 `drag_get_record_len()`
+
+- **功能** : 获取录制总点位数。
+- **返回值**: `int` 录制队列长度。
+
+#### 3.28 `drag_clear_record_data()`
+
+- **功能** : 清除录制轨迹。
+- **返回值**: `int` 录制队列长度。
 
 ### 4. JOG运行与操作
 
@@ -426,7 +510,7 @@ mc.send_angle(1, 40, 20)
 - **返回值：**
   - `1`: 完成
 
-#### 4.6 `set_encoder(joint_id,coder,speed)`
+#### 4.6 `set_encoder(joint_id, encoder, speed)`
 
 - **功能**：设置单关节旋转为指定的潜在值
 
@@ -610,6 +694,24 @@ mc.send_angle(1, 40, 20)
 
 - **功能**：获取关节温度
 - **返回值**： 一个列表，单位摄氏度
+
+#### 8.5 `backup_servo_params(servo_id)`
+
+- **功能**: 备份舵机参数，固件版本需大于7.4.0。（确认使用已有参数）
+- **参数**:
+  - `servo_id (int)`: 舵机ID，范围 1 ~ 6; 254 - all servos
+
+- **返回值**：
+  - `1`: 完成
+
+#### 8.6 `restore_servo_params(servo_id)`
+
+- **功能**: 恢复舵机参数，固件版本需大于7.4.0。（有进行参数备份的情况下使用有效）
+- **参数**:
+  - `servo_id (int)`: 舵机ID，范围 1 ~ 6; 254 - all servos
+
+- **返回值**：
+  - `1`: 完成
 
 ### 9. 机械臂末端IO控制
 
@@ -917,7 +1019,26 @@ mc.send_angle(1, 40, 20)
   - `0` - 法兰（默认）
   - `1` - 工具
 
-### 16. utils（模块）
+### 16. GPIO
+
+#### 16.1 `gpio_init()`
+
+- **功能**: 初始化 GPIO 模块，设置 BCM 模式
+- **返回值:**
+   - `1`: 完成
+
+#### 16.2 `gpio_output(pin, v)`
+
+- **功能**: 设置GPIO输出值
+
+- **参数**
+
+  - `pin` (`int`) 引脚编号
+  - `v` (`int`):0 -设置为低电平 1 -设置为高电平
+- **返回值:**
+   - `1`: 完成
+
+### 17. utils（模块）
 
 该模块支持一些帮助方法，使用之前在文件开头输入代码导入模块：
 
@@ -925,13 +1046,13 @@ mc.send_angle(1, 40, 20)
 from pymycobot import utils
 ```
 
-#### 16.1 `utils.get_port_list()`
+#### 17.1 `utils.get_port_list()`
 
 - **功能**: 获取当前所有串口号列表
 
 - **返回值:** 串口列表(`list`)
 
-#### 16.2 `utils.detect_port_of_basic()`
+#### 17.2 `utils.detect_port_of_basic()`
 
 - **功能**: 返回第一个检测到的 M5 Basic 的串口号。(只会返回一个串口号)
 

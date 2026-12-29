@@ -34,7 +34,12 @@ mc.send_angle(1, 40, 20)
 - **function：** Get basic firmware version for M5 version
 - **Return value：** `float` firmware version
 
-#### 1.3 `get_error_information()`
+#### 1.3 `get_modify_version()`
+
+- **Function:** Check the robot correction version
+- **Return value:** Corrected version number
+
+#### 1.4 `get_error_information()`
 
 - **function：** Obtaining robot error information
 
@@ -45,9 +50,26 @@ mc.send_angle(1, 40, 20)
     - 32: Kinematics inverse solution has no solution.
     - 33 ~ 34: Linear motion has no adjacent solution.
 
-#### 1.4 `clear_error_information()`
+#### 1.5 `clear_error_information()`
 
 - **function:** Clear robot error message
+
+#### 1.6 `clear_queue()`
+
+- **Function:** Clear the queue data
+- **Return value:** 1
+
+#### 1.7 `check_async_or_sync()`
+
+- **Function:** Check whether it is synchronous or asynchronous
+- **Return value:**
+  - `1`: synchronous
+  - `0`: asynchronous
+
+#### 1.8 `get_reboot_count()`
+
+- **function:** Get the number of times the machine has been restarted (calculated from the time the firmware is burned)
+- **Return value:** `int` Number of restarts
 
 ### 2. Overall Status
 
@@ -174,7 +196,17 @@ mc.send_angle(1, 40, 20)
 - **function:** get the degree of all joints
 - **Return value**: `list  `a float list of all degree
 
-#### 3.2 `send_angle(id, degree, speed)`
+#### 3.2 `get_angles_plan()`
+
+- **Function:** Get the planned angles of all joints
+- **Return value**: `list` List of floating points of all degrees
+
+#### 3.3 `get_radians()`
+
+- **function:** Get the radians of all joints
+- **Return value**: `list` a float list of all radians
+
+#### 3.4 `send_angle(id, degree, speed)`
 
 - **function:** send one degree of joint to robot arm
 - **Parameters:**
@@ -218,7 +250,7 @@ mc.send_angle(1, 40, 20)
 - **Return value:** 
   - `1`: complete
 
-#### 3.3 `send_angles(angles, speed)`
+#### 3.5 `send_angles(angles, speed)`
 
 - **function：** Send all angles to all joints of the robotic arm
 - **Parameters:**
@@ -227,12 +259,32 @@ mc.send_angle(1, 40, 20)
 - **Return value:** 
   - `1`: complete
 
-#### 3.4 `get_coords()`
+#### 3.6 `send_radians(radians, speed)`
+
+- **function:** Send all radians to all joints of the robotic arm
+- **Parameters:**
+  - `radians`: a list of radian values (`List[float]`), length 6
+  - `speed`: (`int`) 1 ~ 100
+- **Return value:**
+  - `1`: complete
+
+#### 3.7 `go_home()`
+
+- **function:** Control the robotic arm to return to the zero position
+- **Return value:**
+  - `1`: complete
+
+#### 3.8 `get_coords()`
 
 - **function:** Obtain robot arm coordinates from a base based coordinate system
 - **Return value:** a float list of coord:[x, y, z, rx, ry, rz]
 
-#### 3.5 `send_coord(id, coord, speed)`
+#### 3.9 `get_coords_plan()`
+
+- **Function:** Get the planned coordinates of the robot arm from the reference-based coordinate system
+- **Return value:** List of floating point coordinates: [x, y, z, rx, ry, rz]
+
+#### 3.10 `send_coord(id, coord, speed)`
 
 - **function:** send one coord to robot arm
 - **Parameters:**
@@ -274,7 +326,7 @@ mc.send_angle(1, 40, 20)
 - **Return value:** 
   - `1`: complete
 
-#### 3.6 `send_coords(coords, speed, mode)`
+#### 3.11 `send_coords(coords, speed, mode)`
 
 - **function:**: Send overall coordinates and posture to move the head of the robotic arm from its original point to your specified point
 - **Parameters:**
@@ -284,7 +336,7 @@ mc.send_angle(1, 40, 20)
 - **Return value:** 
   - `1`: complete
 
-#### 3.7 `pause()`
+#### 3.12 `pause()`
 
 - **function:** Control the instruction to pause the core and stop all movement instructions
 - **Return value**:
@@ -292,7 +344,14 @@ mc.send_angle(1, 40, 20)
   - `0` - not stop
   - `-1` - error
 
-#### 3.8 `sync_send_angles(angles, speed, timeout=15)`
+#### 3.13 `wait(t)`
+
+- **function:** Wait for the specified time
+- **Parameters:**
+  - `t`: waiting time, unit: seconds
+- **Return value:** The current robot instance
+
+#### 3.14 `sync_send_angles(angles, speed, timeout=15)`
 
 - **function：** Send the angle in synchronous state and return when the target point is reached
 - **Parameters:**
@@ -302,7 +361,7 @@ mc.send_angle(1, 40, 20)
 - **Return value:**
   - `1`: complete
 
-#### 3.9 `sync_send_coords(coords, speed, mode=0, timeout=15)`
+#### 3.15 `sync_send_coords(coords, speed, mode=0, timeout=15)`
 
 - **function：** Send the coord in synchronous state and return when the target point is reached
 - **Parameters:**
@@ -313,13 +372,13 @@ mc.send_angle(1, 40, 20)
 - **Return value:**
   - `1`: complete
 
-#### 3.10 `get_angles_coords()`
+#### 3.16 `get_angles_coords()`
 
 - **function：** Get joint angles and coordinates
 
 - **Return value:** A list with a length of 12. The first six digits are angle information, and the last six digits are coordinate information. 
 
-#### 3.11 `is_paused()`
+#### 3.17 `is_paused()`
 
 - **function:** Check if the program has paused the move command
 - **Return value:**
@@ -327,13 +386,13 @@ mc.send_angle(1, 40, 20)
   - `0` - not paused
   - `-1` - error
 
-#### 3.12 `resume()`
+#### 3.18 `resume()`
 
 - **function:** resume the robot movement and complete the previous command
 - **Return value:**
   - `1` - complete
 
-#### 3.13 `stop()`
+#### 3.19 `stop()`
 
 - **function:** stop all movements of robot
 - **Return value**:
@@ -341,7 +400,7 @@ mc.send_angle(1, 40, 20)
   - `0` - not stop
   - `-1` - error
 
-#### 3.14 `is_in_position(data, flag)`
+#### 3.20 `is_in_position(data, flag)`
 
 - **function** : judge whether in the position.
 - **Parameters:**
@@ -354,7 +413,7 @@ mc.send_angle(1, 40, 20)
   - `0` - false
   - `-1 ` - error
 
-#### 3.15 `is_moving()`
+#### 3.21 `is_moving()`
 
 - **function:** judge whether the robot is moving
 - **Return value:**
@@ -362,20 +421,45 @@ mc.send_angle(1, 40, 20)
   - `0` not moving
   - `-1` error
 
-#### 3.16 `angles_to_coords(angles)`
+#### 3.22 `angles_to_coords(angles)`
 
 - **Function** : Convert angles to coordinates.
 - **Parameters:**
   - `angles`: `list` List of floating points for all angles.
 - **Return value**: `list` List of floating points for all coordinates.
 
-#### 3.17 `solve_inv_kinematics(target_coords, current_angles)`
+#### 3.23 `solve_inv_kinematics(target_coords, current_angles)`
 
 - **Function** : Convert coordinates to angles.
 - **Parameters:**
   - `target_coords`: `list` List of floating points for all coordinates.
   - `current_angles`: `list` List of floating points for all angles, current angles of the robot
 - **Return value**: `list` List of floating points for all angles.
+
+#### 3.24 `drag_start_record()`
+
+- **Function** : Start trajectory recording.
+- **Return value**: `int` Recording queue length.
+
+#### 3.25 `drag_end_record()`
+
+- **Function** : End trajectory recording.
+- **Return value**: `int` Recording queue length.
+
+#### 3.26 `drag_get_record_data()`
+
+- **Function** : Get the recorded trajectory. This interface can be used with the `drag_get_record_len` interface. If the queue length is 0, it returns -1.
+- **Return value**: `list` List of potential values (encoder values) and motion speeds of each joint.
+
+#### 3.27 `drag_get_record_len()`
+
+- **Function** : Get the total number of recording points.
+- **Return value**: `int` Recording queue length.
+
+#### 3.28 `drag_clear_record_data()`
+
+- **Function** : Clear the recording track.
+- **Return value**: `int` Recording queue length.
 
 ### 4. JOG Mode and Operation
 
@@ -615,6 +699,24 @@ mc.send_angle(1, 40, 20)
 - **function**：Get joint temperature
 - **Return value**： A list unit ℃
 
+#### 8.5 `backup_servo_params(servo_id)`
+
+- **Function**: Backs up servo parameters. Requires firmware version 7.4.0 or higher. (Confirms the use of existing parameters.)
+- **Parameters**:
+  - `servo_id (int)`: Servo ID; range: 1 ~ 6; 254 - all servos.
+
+- **Return Value**:
+  - `1`: Complete.
+
+#### 8.6 `restore_servo_params(servo_id)`
+
+- **Function**: Restores servo parameters. Requires firmware version 7.4.0 or higher. (Effective only if a parameter backup has previously been performed.)
+- **Parameters**:
+  - `servo_id (int)`: Servo ID; range: 1 ~ 6; 254 - all servos.
+
+- **Return Value**:
+  - `1`: Complete.
+
 ### 9. Robotic arm end IO control
 
 #### 9.1 `set_color(r, g, b)`
@@ -810,16 +912,26 @@ mc.send_angle(1, 40, 20)
   - `pin_no` (`int`) pin number
 - **Return value:** 0 - low. 1 - high
 
-### 12. TOF
+### 12. WLAN Setting
 
-#### 12.1 `get_tof_distance()`
+#### 12.1 `set_server_port(port)`
+
+- **function:** Change the connection port of the server
+- **Parameters:**
+  - `port` (`int`) The new connection port of the server.
+- **Return value:**
+   - `1`: complete
+
+### 13. TOF
+
+#### 13.1 `get_tof_distance()`
 
 - **function:** Get the detected distance (Requires external distance detector)
 - **Return value:** (int) The unit is mm.
 
-### 13. Communication mode
+### 14. Communication mode
 
-#### 13.1 `set_transponder_mode(mode)`
+#### 14.1 `set_transponder_mode(mode)`
 
 - **function:** Set basic communication mode
 - **Parameters:**
@@ -827,7 +939,7 @@ mc.send_angle(1, 40, 20)
 - **Return value:**
    - `1`: complete
 
-#### 13.2 `get_transponder_mode()`
+#### 14.2 `get_transponder_mode()`
 
 - **function:** Get basic communication mode
 - **Parameters:**
@@ -835,9 +947,9 @@ mc.send_angle(1, 40, 20)
    - `1`: Open transparent 
    - `0`: Turn off transparent transmission
 
-### 14. Cartesian space coordinate parameter setting
+### 15. Cartesian space coordinate parameter setting
 
-#### 14.1 `set_tool_reference(coords)`
+#### 15.1 `set_tool_reference(coords)`
 
 - **function:** Set tool coordinate system.
 - **Parameters**：
@@ -845,12 +957,12 @@ mc.send_angle(1, 40, 20)
 - **Return value:** 
   - `1`: complete
 
-#### 14.2 `get_tool_reference(coords)`
+#### 15.2 `get_tool_reference(coords)`
 
 - **function:** Get tool coordinate system.
 - **Return value:** (`list`) [x, y, z, rx, ry, rz]
 
-#### 14.3 `set_world_reference(coords)`
+#### 15.3 `set_world_reference(coords)`
 
 - **function:** Set world coordinate system.
 - **Parameters**：
@@ -858,24 +970,24 @@ mc.send_angle(1, 40, 20)
 - **Return value:** 
   - `1`: complete
 
-#### 14.4 `get_world_reference()`
+#### 15.4 `get_world_reference()`
 
 - **function:** Get world coordinate system.
 - **Return value:** `list` [x, y, z, rx, ry, rz].
 
-#### 14.5 `set_reference_frame(rftype)`
+#### 15.5 `set_reference_frame(rftype)`
 
 - **function:** Set base coordinate system.
 - **Parameters：**`rftype`: 0 - base 1 - tool.
 - **Return value:**
    - `1`: complete
 
-#### 14.6 `get_reference_frame()`
+#### 15.6 `get_reference_frame()`
 
 - **function:** Get base coordinate system.
 - **Return value:** (`list`) [x, y, z, rx, ry, rz].
 
-#### 14.7 `set_movement_type(move_type)`
+#### 15.7 `set_movement_type(move_type)`
 
 - **function:** Set movement type.
 - **Parameters**：
@@ -883,14 +995,14 @@ mc.send_angle(1, 40, 20)
 - **Return value:**
    - `1`: complete
 
-#### 14.8 `get_movement_type()`
+#### 15.8 `get_movement_type()`
 
 - **function:** Get movement type.
 - **Return value:**
   - `1` - movel
   - `0` - moveJ
 
-#### 14.9 `set_end_type(end)`
+#### 15.9 `set_end_type(end)`
 
 - **function:** Set end coordinate system
 - **Parameters:**
@@ -898,7 +1010,7 @@ mc.send_angle(1, 40, 20)
 - **Return value:**
    - `1`: complete
 
-#### 14.10 `get_end_type()`
+#### 15.10 `get_end_type()`
 
 - **function:** Obtain the end coordinate system
 - **Return value:**
@@ -906,15 +1018,15 @@ mc.send_angle(1, 40, 20)
   - `1` - tool
 
 
-### 15. Raspberry pi -- GPIO
+### 16. Raspberry pi -- GPIO
 
-#### 15.1 `gpio_init()`
+#### 16.1 `gpio_init()`
 
 - **function**: Init GPIO module, and set BCM mode.
 - **Return value:**
    - `1`: complete
 
-#### 15.2 `gpio_output(pin, v)`
+#### 16.2 `gpio_output(pin, v)`
 
 - **function**: Set GPIO port output value.
 
@@ -925,7 +1037,7 @@ mc.send_angle(1, 40, 20)
 - **Return value:**
    - `1`: complete
 
-### 16. utils (module)
+### 17. utils (module)
 
 This module supports some helper methods. Use the code entered at the beginning of the file to import the module:
 
@@ -933,13 +1045,13 @@ This module supports some helper methods. Use the code entered at the beginning 
 from pymycobot import utils
 ```
 
-#### 16.1 `utils.get_port_list()`
+#### 17.1 `utils.get_port_list()`
 
 - **Function**: Get a list of all current serial port numbers
 
 - **Return value:** Serial port list (`list`)
 
-#### 16.2 `utils.detect_port_of_basic()`
+#### 17.2 `utils.detect_port_of_basic()`
 
 - **Function**: Return the first detected serial port number of M5 Basic. (Only one serial port number will be returned)
 
