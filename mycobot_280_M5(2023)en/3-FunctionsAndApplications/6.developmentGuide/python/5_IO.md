@@ -1,62 +1,62 @@
 ## IO control
-IO is the input and output of data. There are multiple pins on the Basic and Atom of our robot arm. The input and output modes can be set through the following function interface.
+This page describes base IO and Atom IO.
 
 * **myCobot：**
 
 <img src="../../../resources\3-FunctionsAndApplications\6.developmentGuide\python\io/mycobotIO.jpg" style="zoom: 67%;" />
 
-
 ### Basic IO
 
 **get_basic_input(pin_no)**
 
-- **Function:** Get the working status of the bottom pin number
-- **Parameter description:** `pin_no`: Indicates the specific pin number at the bottom of the robot
-- **Return value:** `pin_signal`( `int`) When the returned value is 0, it means it is running in the working state, and 1 means it is stopped
+- **Function:** Read the level of a base pin in input mode.
+- **Parameter description:**
+  - `pin_no (int)`: Base input pin number.
+- **Return value:**
+  - `list` `[pin_no, pin_signal]` on success. `0` is low; `1` is high.
+  - `-1`: Read failed.
 
 **set_basic_output(pin_no, pin_signal)**
 
-- **Function:** Set the working status of the bottom pin number
+- **Function:** Set the level of a base pin in output mode.
 - **Parameter description:**
-  - `pin_no`( `int`) The number marked on the bottom of the device only takes the digital part
-  - `pin_signal`( `int`): Input 0 means set to running state, input 1 means stop state
-- **Return value:** 1
+  - `pin_no (int)`: Base output pin number.
+  - `pin_signal (int)`: `0` for low or `1` for high.
+- **Return value:**
+  - `list` `[pin_no, pin_signal]` on success.
+  - `-1`: Write failed.
 
 **get_tof_distance()**
 
-- **Function:** Get the detected distance (external distance detector is required)
-- **Return value:** Detected distance value, unit is mm
+- **Function:** Read the distance measured by the onboard TOF sensor.
+- **Return value:** `int` Distance in millimeters.
 
 ### Atom IO
 
 **set_pin_mode(pin_no, pin_mode)**
 
-- **Function:** Set the state mode of the specified pin in atom
+- **Function:** Set the mode of an Atom pin.
 - **Parameter description:**
-  - `pin_no` (int): The specific pin number on the top of the robot
-  - `pin_mode` (int): Limited to 0~2
-    - 0 is set to running state
-    - 1 is set to stop state
-    - 2 is set to pull-up mode
-- **Return value:** 1
+  - `pin_no (int)`: Atom pin number.
+  - `pin_mode (int)`: `0` for input, `1` for output, or `2` for pull-up input.
+- **Return value:** `1`: Complete.
 
-**set_digital_output(pin_no, pin_signa)**
+**set_digital_output(pin_no, pin_signal)**
 
-- **Function:** Set the working state of the end pin number
-
+- **Function:** Set the output level of an Atom pin.
 - **Parameter description:**
-  - `pin_no`( `int`) The number marked at the end of the device only takes the digital part
-  - `pin_signal`( `int`): Enter 0 to set it to running state, enter 1 to stop state
+  - `pin_no (int)`: Output pin `23` or `33`.
+  - `pin_signal (int)`: `0` for low or `1` for high.
+- **Return value:** `1`: Complete.
 
-- **Return value:** 1
+**get_digital_input(pin_no)**
 
-**get_digital_input(self, pin_no)**
-
-- **Function:** Get the working state of the end pin number
-
-- **Parameter description:** `pin_no`: Indicates the specific pin number at the end of the robot
-
-- **Return value:** `pin_signal`( `int`) When the returned value is 0, it means running in working state, and 1 means stop state
+- **Function:** Read the input level of an Atom pin.
+- **Parameter description:**
+  - `pin_no (int)`: Input pin `19` or `22`.
+- **Return value:**
+  - `0`: Low.
+  - `1`: High.
 
 ### Case use
 
@@ -65,36 +65,36 @@ IO is the input and output of data. There are multiple pins on the Basic and Ato
 ```python
 from pymycobot.mycobot280 import MyCobot280
 import time
-#Enter the above code to import the required packages for the project
+# Import the required packages.
 
-# MyCobot280 class initialization requires two parameters:
-    # The first is the serial port string, such as:
-        # linux: "/dev/ttyUSB0"
-        # windows: "COM3"
-        # The second is the baud rate:
-        # M5 version: 115200
+# MyCobot280 takes the serial port and baud rate.
+# Serial port examples:
+#       linux： "/dev/ttyUSB0"
+#       windows: "COM3"
+# Baud rate:
+# M5 baud rate: 115200.
+#
+# Examples:
+#       mycobot-M5:
+#           linux:
+#              mc = MyCobot280("/dev/ttyUSB0", 115200)
+#           windows:
+#              mc = MyCobot280("COM3", 115200)
 
-    # For example:
-        # mycobot-M5:
-            # linux:
-            # mc = MyCobot280("/dev/ttyUSB0", 1000000)
-            # windows:
-            # mc = MyCobot280("COM3", 115200)
-
-# Initialize a MyCobo280 object
-# The following is the object creation code for the windows version
+# Create a MyCobot280 instance.
+# Connect using the Windows serial port.
 mc = MyCobot280("COM3", 115200)
 
 for count in range(5):
-# Set a loop
-mc.set_basic_output(2,0)
-# Put basic2 into working state
-mc.set_basic_output(5,0)
-# Put basic position 5 into working state
-time.sleep(2)
-# Wait for two seconds
-mc.set_basic_output(2,1)
-# Stop basic position 2 from working
-mc.set_basic_output(5,1)
-# Stop basic position 2 from working
+# Repeat the movement.
+    mc.set_basic_output(2,0)
+    # Set base pin 2 low.
+    mc.set_basic_output(5,0)
+    # Set base pin 5 low.
+    time.sleep(2)
+    # Wait two seconds.
+    mc.set_basic_output(2,1)
+    # Set the base pin high.
+    mc.set_basic_output(5,1)
+    # Set the base pin high.
 ```

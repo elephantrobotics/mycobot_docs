@@ -43,7 +43,7 @@
 - **返回值**：
   - `1`: 完成
 
-**`get_gripper_value(gripper_type=None)`**
+**`get_gripper_value(gripper_type=1)`**
 
 - **功能：** 获取夹爪的当前位置数据信息
 - **参数说明：**
@@ -126,7 +126,6 @@ def gripper_test(mc):
     # Use it when you are sure you need it.
     # Gripper has been initialized for a long time. Generally, there
     # is no need to change the method.
-    # mc.set_gripper_ini()
     # 设置关节点1，让其转动到2048这个位置，速度20
     mc.set_encoder(1, 2048, 20)
     time.sleep(2)
@@ -165,9 +164,9 @@ if __name__ == "__main__":
     #   Example:
     #       mycobot-M5:
     #           linux:
-    #              mc = MyCobot("/dev/ttyUSB0", 115200)
+    #              mc = MyCobot280("/dev/ttyUSB0", 115200)
     #           windows:
-    #              mc = MyCobot("COM3", 115200)
+    #              mc = MyCobot280("COM3", 115200)
 
     # 初始化一个MyCobot280对象
     # 下面为M5版本创建对象代码

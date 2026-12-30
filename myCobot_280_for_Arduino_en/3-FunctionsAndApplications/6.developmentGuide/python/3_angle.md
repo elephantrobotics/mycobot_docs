@@ -21,7 +21,7 @@ For serial multi-joint robots, the control of joint space is to control the vari
 
 - **Return value:** 1
 
-**set_encoder(joint_id, encoder, sp)**
+**set_encoder(joint_id, encoder, speed)**
 
 - **Function:** Send the specified single joint movement to the specified potential value
 
@@ -29,7 +29,7 @@ For serial multi-joint robots, the control of joint space is to control the vari
 
     - `joint_id`: Represents the joint of the robot arm. Use numbers 1-6 to represent it.
     - `encoder`: represents the potential value of the robot arm, the value range is 0 ~ 4096
-    - `sp`: Indicates the speed of the robot arm movement, ranging from 1 to 100
+    - `speed`: Indicates the speed of the robot arm movement, ranging from 1 to 100
 - **Return value:** 1
 
 ### Multi-joint control
@@ -40,11 +40,11 @@ For serial multi-joint robots, the control of joint space is to control the vari
 
 - **Return value:** `list` A list of floating point values, representing the angles of all joints
 
-**send_angles(degrees, speed)**
+**send_angles(angles, speed)**
 
 - **Function:** Send all angles to all joints of the robot arm
 - **Parameter description:**
-  - `degrees`: `(List[float])` contains the angles of all joints. the representation  is: `[20,20,20,20,20,20]`
+  - `angles`: `(List[float])` contains the angles of all joints. the representation  is: `[20,20,20,20,20,20]`
   - `speed`: Indicates the speed of the robot arm, the value range is 1-100
 - **Return value:** 1
 
@@ -52,7 +52,7 @@ For serial multi-joint robots, the control of joint space is to control the vari
 
 - **Function:** Send potential values ​​to all joints of the robot arm
 - **Parameter description:**
-  - `encoder`: Indicates the potential value of the robot arm, the value range is 0 ~ 4096, the length is 6, representation method is: `[2048,2048,2048,2048,2048,2048]`
+  - `encoders (list)`: Six joint encoder values, each in the range 0–4096.
   - `sp`: Indicates the speed of the robot arm, the value range is 1-100
 - **Return value:** 1
 
@@ -74,7 +74,8 @@ For serial multi-joint robots, the control of joint space is to control the vari
 
 - **Function:** Send radian values ​​to all joints of the robot arm
 - **Parameter description:**
-  - `radians`: `list` Indicates the radian value of the robot arm, the value range is -5~5
+  - `radians (list)`: Six target angles in radians, subject to each joint's angle limits.
+  - `speed (int)`: Movement speed, 1–100.
 - **Return value:** 1
 
 ### Example use
@@ -83,60 +84,49 @@ For serial multi-joint robots, the control of joint space is to control the vari
 from pymycobot.mycobot280 import MyCobot280
 import time
 
-# MyCobot280 Class initialization requires two parameters:
-# The first is the serial port string, such as:
-    # linux: "/dev/ttyUSB0"
-    # windows: "COM3"
-    # The second is the baud rate:
-    # Arduino version: 115200 # The baud rate is 115200 by default, and some boards are 1000000, please modify it according to the actual situation
-    # For example:
-        # mycobot-Arduino:
-            # linux:
-            # mc = MyCobot280("/dev/ttyUSB0", 115200)
-            # windows:
-            # mc = MyCobot280("COM3", 115200)
+# MyCobot280 takes the serial port and baud rate.
 
-# Initialize a MyCobot280 object
-# Here is the object code for the windows version
-mc = MyCobot280("COM3", 115200) # The baud rate is 115200 by default, and some boards are 1000000, please modify it according to the actual situation
+# Create a MyCobot280 instance.
+# Connect to the Jetson Nano.
+mc = MyCobot280("COM3", 115200) # Use 115200 unless the board is configured for 1000000.
 time.sleep(2)
-# By passing the angle parameter, each joint of the robot arm moves to the corresponding position [0, 0, 0, 0, 0, 0]
+
+# Move the arm to the zero position.
 mc.send_angles([0, 0, 0, 0, 0, 0], 50)
 
-# Set the waiting time to ensure that the robot has reached the specified position
+# Wait for the movement to finish.
 time.sleep(2.5)
 
-# Move joint 1 to the position of 90
+# Move joint 1 to 90 degrees.
 mc.send_angle(1, 90, 50)
-
-# Set the waiting time to ensure that the robot has reached the specified position
+# Wait for the movement to finish.
 time.sleep(2)
 
-# The following code can make the robot swing left and right
-# Set the number of loops
+# Move the arm from side to side.
+# Repeat the movement.
 num=5
 while num > 0:
-    # Move joint 2 to the position of 50
+    # Move joint 2 to 50 degrees.
     mc.send_angle(2, 50, 50)
 
-    # Set the waiting time to ensure that the robot has reached the specified position
+    # Wait for the movement to finish.
     time.sleep(1.5)
 
-    # Move joint 2 to the position of -50
+    # Move joint 2 to -50 degrees.
     mc.send_angle(2, -50, 50)
 
-    # Set the waiting time to ensure that the robot has reached the specified position
+    # Wait for the movement to finish.
     time.sleep(1.5)
 
     num -= 1
 
-# Retract the robot arm. You can swing the robot arm manually, and then use the get_angles() function to get the coordinate sequence.
-# Use this function to make the robot arm reach the position you want.
-mc.send_angles([88.68, -138.51, 155.65, -128.05, -9.93, -15.29], 50)
+# Move the arm to a folded position. Read the joint angles to choose another pose.
+# Send the chosen joint angles.
+mc.send_angles([88.68, -138.51, 150, -128.05, -9.93, -15.29], 50)
 
-# Set the waiting time to ensure that the robot arm has reached the specified position
+# Wait for the movement to finish.
 time.sleep(2.5)
 
-# Relax the robot arm and swing it manually
+# Release the joints for manual movement.
 mc.release_all_servos()
 ```

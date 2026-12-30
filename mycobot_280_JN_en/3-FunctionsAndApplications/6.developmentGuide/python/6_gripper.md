@@ -71,7 +71,7 @@ Before using Python to control the gripper, you need to install and connect the 
 - **Return value**：
   - `1`: complete
 
-**`get_gripper_value(gripper_type=None)`**
+**`get_gripper_value(gripper_type=1)`**
 
 - **Function:** Get the current position data information of the gripper
 - **Parameter description:**
@@ -118,53 +118,53 @@ Before using Python to control the gripper, you need to install and connect the 
 ```python
 from pymycobot.mycobot280 import MyCobot280
 import time
-#Enter the above code to import the packages required for the project
+# Import the required packages.
 
 def gripper_test(mc):
-print("Start check IO part of api\n")
-# Check if the gripper is moving
-flag = mc.is_gripper_moving()
-print("Is gripper moving: {}".format(flag))
-time.sleep(1)
-# Set the current position to (2048).
-# Use it when you are sure you need it.
-# Gripper has been initialized for a long time. Generally, there
-# is no need to change the method.
-# mc.set_gripper_ini()
-# Set joint point 1 and let it rotate to the position 2048, speed 20
-mc.set_encoder(1, 2048, 20)
-time.sleep(2)
-# Set six joint positions and let the robot arm rotate to this position at a speed of 20
-mc.set_encoders([1024, 1024, 1024, 1024, 1024, 1024], 20)
-time.sleep(3)
+    print("Start check IO part of api\n")
+    # Check whether the gripper is moving.
+    flag = mc.is_gripper_moving()
+    print("Is gripper moving: {}".format(flag))
+    time.sleep(1)
 
-# Let the gripper reach the 100 state at a speed of 70
-mc.set_gripper_value(100, 70)
-time.sleep(3)
-# Let the gripper reach the 0 state at a speed of 70
-mc.set_gripper_value(0, 70)
-time.sleep(3)
+    # Set the current position to (2048).
+    # Use it when you are sure you need it.
+    # Gripper has been initialized for a long time. Generally, there
+    # is no need to change the method.
+    # Set joint 1 to encoder value 2048.
+    mc.set_encoder(1, 2048, 20)
+    time.sleep(2)
+    # Send target encoder values to all six joints.
+    mc.set_encoders([1024, 1024, 1024, 1024, 1024, 1024], 20)
+    time.sleep(3)
 
-# Set the state of the gripper to open the claw quickly at a speed of 70
-mc.set_gripper_state(0, 70)
-time.sleep(3)
 
-# Set the state of the gripper to close the claw quickly at a speed of 70
-mc.set_gripper_state(1, 70)
-time.sleep(3)
+    # Move the gripper to position 100 at speed 70.
+    mc.set_gripper_value(100, 70)
+    time.sleep(3)
+    # Move the gripper to position 0 at speed 70.
+    mc.set_gripper_value(0, 70)
+    time.sleep(3)
 
-# Get the value of the gripper
-print("")
-print(mc.get_gripper_value())
+    # Open the gripper at speed 70.
+    mc.set_gripper_state(0, 70)
+    time.sleep(3)
+    # Close the gripper at speed 70.
+    mc.set_gripper_state(1, 70)
+    time.sleep(3)
+
+    # Read the gripper position.
+    print("")
+    print(mc.get_gripper_value())
+
 
 if __name__ == "__main__":
-# MyCobot280 class initialization requires two parameters: serial and baud rate
-
-# Initialize a MyCobot280 object
-# Below is the object code for JN version
-mc = MyCobot280('/dev/ttyTHS1', 1000000)
-# Move it to zero
-mc.set_encoders([2048, 2048, 2048, 2048, 2048, 2048], 20)
-time.sleep(3) 
-gripper_test(mc) 
+    # MyCobot280 takes the serial port and baud rate.
+    # Create a MyCobot280 instance.
+    # Connect to the Jetson Nano.
+    mc = MyCobot280('/dev/ttyTHS1', 1000000)
+    # Move the arm to the zero position.
+    mc.set_encoders([2048, 2048, 2048, 2048, 2048, 2048], 20)
+    time.sleep(3)
+    gripper_test(mc)
 ```

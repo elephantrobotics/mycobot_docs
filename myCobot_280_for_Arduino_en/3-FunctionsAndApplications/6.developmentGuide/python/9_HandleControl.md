@@ -59,21 +59,22 @@ import pygame
 import time
 from pymycobot import MyCobot280
 import threading
-# Change com7 to the actual port number detected by your computer, and modify the suction pump control logic
-mc = MyCobot280("com7", 115200) # The baud rate is 115200 by default, and some boards are 1000000, please modify it according to the actual situation
+
+# Replace COM7 with the actual serial port.
+mc = MyCobot280("com7", 115200) # Use 115200 unless the board is configured for 1000000.
 time.sleep(1)
-# start pump
+# Turn on the suction pump.
 def pump_on():
-    arm.set_digital_output(33, 0)
+    mc.set_digital_output(33, 0)
     time.sleep(0.05)
 
-# stop pump
+# Turn off the suction pump.
 def pump_off():
-    arm.set_digital_output(33, 1)
+    mc.set_digital_output(33, 1)
     time.sleep(0.05)
-    arm.set_digital_output(23, 0)
+    mc.set_digital_output(23, 0)
     time.sleep(1)
-    arm.set_digital_output(23, 1)
+    mc.set_digital_output(23, 1)
     time.sleep(0.05)
 ...
 ```

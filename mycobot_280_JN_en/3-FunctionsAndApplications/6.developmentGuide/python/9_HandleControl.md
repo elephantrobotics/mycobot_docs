@@ -59,6 +59,7 @@ import pygame
 import time
 from pymycobot import MyCobot280
 import threading
+# Use the Jetson Nano serial port configured on your device.
 
 mc = MyCobot280("/dev/ttyTHS1", 1000000)
 ...
