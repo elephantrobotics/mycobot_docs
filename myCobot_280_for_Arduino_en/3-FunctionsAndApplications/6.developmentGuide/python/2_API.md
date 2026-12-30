@@ -24,9 +24,8 @@ mc.send_angle(1, 40, 20)
 
 #### `get_modify_version()`
 
-- **Function:** Check the robot correction version
-
-- **Return value:** Corrected version number
+- **Function:** Read the robot revision number.
+- **Return value:** `int` Revision number.
 
 #### `clear_queue()`
 
@@ -46,13 +45,8 @@ mc.send_angle(1, 40, 20)
 
 #### `get_system_version()`
 
-- **function：** get system version
-- **Return value：** system version
-
-#### `get_basic_version()`
-
-- **function：** Get basic firmware version for M5 version
-- **Return value：** `float` firmware version
+- **Function:** Read the Atom firmware version.
+- **Return value:** `float` Atom firmware version.
 
 #### `get_error_information()`
 
@@ -85,10 +79,8 @@ mc.send_angle(1, 40, 20)
 
 #### `power_off()`
 
-- **function:** Power off of the robotic arm
-
-- **Return value:**
-  - `1` - Power on completed.
+- **Function:** Power off the robotic arm.
+- **Return value:** `1`: Powered off.
 
 #### `is_power_on()`
 
@@ -99,43 +91,23 @@ mc.send_angle(1, 40, 20)
   - `0`: power off
   - `-1`: error
 
-#### `release_all_servos()`
+#### `release_all_servos(data=None)`
 
-- **function:** release all robot arms
-  - Attentions：After the joint is disabled, it needs to be enabled to control within 1 second
-- **Parameters**：`data`（optional）：The way to relax the joints. The default is damping mode, and if the 'data' parameter is provided, it can be specified as non damping mode (1- Undamping).
-- **Return value:**
-  - `1` - release completed.
-
-#### `focus_servo(servo_id)`
-
-- **function:** Power on designated servo
-
-- **Parameters:** 
-  - `servo_id:` int, 1-6
-
-- **Return value:**
-  - `1`: complete
-
-#### `is_controller_connected()`
-
-- **function:** Wether connected with Atom
-
-- **Return value:**
-  - `1`: succeed
-  - `0`: failed
-  - `-1`: error data
+- **Function:** Release all joints.
+- **Parameters:**
+  - `data (int | None)`: Optional. Releases the joints with damping by default. Use `1` to release them without damping.
+- **Return value:** `1`: Released.
 
 #### `read_next_error()`
 
-- **function:** Robot Error Detection
+- **Function:** Read the joint error status.
+- **Return value:**
+  - `list` Status for the six joints.
+  - `0`: No error.
+  - `1`: Communication disconnected.
+  - `2`: Unstable communication.
+  - `3`: Servo error.
 
-- **Return value:** list len 6
-  - `0`: No abnormality
-  - `1`: Communication disconnected
-  - `2`: Unstable communication
-  - `3`: Servo abnormality
-  
 #### `get_fresh_mode()`
 
 - **function:** Query sports mode
@@ -144,27 +116,19 @@ mc.send_angle(1, 40, 20)
   - `0`: Interpolation mode
   - `1`: Refresh mode
 
-#### `set_fresh_mode()`
+#### `set_fresh_mode(mode)`
 
-- **function:** Set command refresh mode
-  
+- **Function:** Set the refresh mode.
 - **Parameters:**
-  - `1`: Always execute the latest command first.
-  - `0`: Execute instructions sequentially in the form of a queue.
+  - `mode (int)`: `0` runs queued commands in order; `1` prioritizes the latest command.
+- **Return value:** `1`: Complete.
 
-- **Return value:** 
-  - `1`: complete
+#### `set_free_mode(flag)`
 
-#### `set_free_mode()`
-
-- **function:** set to free mode
-  
+- **Function:** Set free-move mode.
 - **Parameters:**
-  - `1`: open free mode
-  - `0`: close free mode
-
-- **Return value:** 
-  - `1`: complete
+  - `flag (int)`: `0` disables free move; `1` enables it.
+- **Return value:** `1`: Complete.
 
 #### `is_free_mode()`
 
@@ -176,21 +140,15 @@ mc.send_angle(1, 40, 20)
 
 #### `focus_all_servos()`
 
-- **Function:** All servos are powered on
+- **Function:** Power on all servos.
+- **Return value:** `1`: Complete.
 
-- **Return value:**
-- `1`: complete
+#### `set_vision_mode(flag)`
 
-#### `set_vision_mode()`
-
-- **Function:** Set the vision tracking mode, limit the posture flipping of send_coords in refresh mode. (Applicable only to vision tracking function)
-
-- **Parameter:**
-  - `1`: open
-  - `0`: close
-
-- **Return value:**
-  - `1`: complete
+- **Function:** Set vision tracking mode to restrict orientation flips when sending coordinates in refresh mode.
+- **Parameters:**
+  - `flag (int)`: `0` disables vision tracking; `1` enables it.
+- **Return value:** `1`: Complete.
 
 ### 3.MDI Mode and Operation
 
@@ -205,7 +163,12 @@ mc.send_angle(1, 40, 20)
 
 - **Return value**: `list` List of floating points of all degrees
 
-#### `send_angle(id, degree, speed)`
+#### `get_radians()`
+
+- **function:** Get the radians of all joints
+- **Return value**: `list` a float list of all radians
+
+#### `send_angle(id, degree, speed, _async=False)`
 
 - **function:** send one degree of joint to robot arm
 - **Parameters:**
@@ -221,29 +184,52 @@ mc.send_angle(1, 40, 20)
     | 6 | -180 ~ 180 |
 
   - `speed`：the speed and range of the robotic arm's movement 1~100
-- **Return value:** 
-  - `1`: complete
+  - `_async (bool)`: `True` sends the command asynchronously. Default: `False`.
+- **Return value:**
+  - `1`: Complete.
+  - `None`: Asynchronous command sent.
 
-#### `send_angles(angles, speed)`
+#### `send_angles(angles, speed, _async=False)`
 
-- **function：** Send all angles to all joints of the robotic arm
+- **Function:** Send target angles to all six joints.
 - **Parameters:**
-  - `angles`: a list of degree value(`List[float]`), length 6
-  - `speed`: (`int`) 1 ~ 100
-- **Return value:** 
+  - `angles (list)`: Six target angles in degrees.
+  - `speed (int)`: Movement speed, 1–100.
+  - `_async (bool)`: `True` sends the command asynchronously. Default: `False`.
+- **Return value:**
+  - `1`: Complete.
+  - `None`: Asynchronous command sent.
+
+#### `send_radians(radians, speed, _async=False)`
+
+- **Function:** Send target angles in radians to all six joints.
+- **Parameters:**
+  - `radians (list)`: Six target angles in radians.
+  - `speed (int)`: Movement speed, 1–100.
+  - `_async (bool)`: `True` sends the command asynchronously. Default: `False`.
+- **Return value:**
+  - `1`: Complete.
+  - `None`: Asynchronous command sent.
+
+#### `go_home()`
+
+- **function:** Control the robotic arm to return to the zero position
+- **Return value:**
   - `1`: complete
 
-#### `get_coords()`
+#### `get_coords(angles=None)`
 
-- **function:** Obtain robot arm coordinates from a base based coordinate system
-- **Return value:** a float list of coord:[x, y, z, rx, ry, rz]
+- **Function:** Read the arm coordinates in the base frame.
+- **Parameters:**
+  - `angles (list | None)`: Optional. Six joint angles. Omit to read the current coordinates.
+- **Return value:** `list` Coordinates `[x, y, z, rx, ry, rz]`.
 
 #### `get_coords_plan()`
 
-- **Function:** Get the planned coordinates of the robot arm from the reference-based coordinate system
-- **Return value:** List of floating point coordinates: [x, y, z, rx, ry, rz]
+- **Function:** Read the planned coordinates in the base frame.
+- **Return value:** `list` Planned coordinates `[x, y, z, rx, ry, rz]`.
 
-#### `send_coord(id, coord, speed)`
+#### `send_coord(id, coord, speed, _async=False)`
 
 - **function:** send one coord to robot arm
 - **Parameters:**
@@ -258,18 +244,22 @@ mc.send_angle(1, 40, 20)
     | ry | -180 ~ 180 |
     | rz | -180 ~ 180 |
   - `speed`: (`int`) 1-100
-- **Return value:** 
-  - `1`: complete
+  - `_async (bool)`: `True` sends the command asynchronously. Default: `False`.
+- **Return value:**
+  - `1`: Complete.
+  - `None`: Asynchronous command sent.
 
-#### `send_coords(coords, speed, mode)`
+#### `send_coords(coords, speed, mode=None, _async=False)`
 
-- **function:**: Send overall coordinates and posture to move the head of the robotic arm from its original point to your specified point
+- **Function:** Send target coordinates and orientation.
 - **Parameters:**
-  - coords: ： a list of coords value `[x,y,z,rx,ry,rz]`,length6
-  - speed`(int)`: 1 ~ 100
-  - mode: `(int)` 0 - angluar, 1 - linear
-- **Return value:** 
-  - `1`: complete
+  - `coords (list)`: Target coordinates `[x, y, z, rx, ry, rz]`.
+  - `speed (int)`: Movement speed, 1–100.
+  - `mode (int | None)`: `0` for nonlinear movement; `1` for linear movement. Default: `None`.
+  - `_async (bool)`: `True` sends the command asynchronously. Default: `False`.
+- **Return value:**
+  - `1`: Complete.
+  - `None`: Asynchronous command sent.
 
 #### `pause()`
 
@@ -279,11 +269,18 @@ mc.send_angle(1, 40, 20)
   - `0` - not stop
   - `-1` - error
 
-#### `sync_send_angles(angles, speed, timeout=15)`
+#### `wait(t)`
+
+- **Function:** Wait for the specified time.
+- **Parameters:**
+  - `t (int | float)`: Time in seconds, greater than or equal to 0.
+- **Return value:** The current robot instance.
+
+#### `sync_send_angles(degrees, speed, timeout=15)`
 
 - **function：** Send the angle in synchronous state and return when the target point is reached
 - **Parameters:**
-  - `angles`: a list of degree value(`List[float]`), length 6
+  - `degrees`: a list of degree value(`List[float]`), length 6
   - `speed`: (`int`) 1 ~ 100
   - `timeout`: default 15 s
 - **Return value:**
@@ -304,7 +301,7 @@ mc.send_angle(1, 40, 20)
 
 - **function：** Get joint angles and coordinates
 
-- **Return value:** A list with a length of 12. The first six digits are angle information, and the last six digits are coordinate information. 
+- **Return value:** A list with a length of 12. The first six digits are angle information, and the last six digits are coordinate information.
 
 #### `is_paused()`
 
@@ -328,26 +325,24 @@ mc.send_angle(1, 40, 20)
   - `0` - not stop
   - `-1` - error
 
-#### `is_in_position(data, flag)`
+#### `is_in_position(data, id=0)`
 
-- **function** : judge whether in the position.
+- **Function:** Check whether the arm has reached the target position.
 - **Parameters:**
-  - data: Provide a set of data that can be angles or coordinate values. If the input angle length range is 6, and if the input coordinate value length range is 6
-  - flag data type (value range 0 or 1)
-    - `0`: angle
-    - `1`: coord
-- **Return value**:
-  - `1` - true
-  - `0` - false
-  - `-1 ` - error
+  - `data (list)`: Six joint angles or coordinates.
+  - `id (int)`: `0` for angles (default); `1` for coordinates.
+- **Return value:**
+  - `1`: Reached.
+  - `0`: Not reached.
+  - `-1`: Error.
 
 #### `is_moving()`
 
-- **function:** judge whether the robot is moving
+- **Function:** Check whether the arm is moving.
 - **Return value:**
-  - `1` moving
-  - `0` not moving
-  - `-1` error
+  - `1`: Moving.
+  - `0`: Stationary.
+  - `-1`: Error.
 
 #### `angles_to_coords(angles)`
 
@@ -378,9 +373,10 @@ mc.send_angle(1, 40, 20)
 
 #### `drag_get_record_data()`
 
-- **Function** : Get the recorded trajectory. This interface can be used with the `drag_get_record_len` interface. If the queue length is 0, it returns -1.
-
-- **Return value**: `list` List of potential values ​​(encoder values) and motion speeds of each joint. eg: `[[J1_encoder,J2_encoder,J3_encoder,J4_encoder, J5_encoder, J6_encoder],[J1_run_speed, J2_run_speed, J3_run_speed, J4_run_speed, J5_run_speed, J6_run_speed]]`
+- **Function:** Read the recorded trajectory.
+- **Return value:**
+  - `list` The joint encoder values and movement speeds.
+  - `-1`: The recording queue is empty.
 
 #### `drag_get_record_len()`
 
@@ -396,55 +392,65 @@ mc.send_angle(1, 40, 20)
 
 ### 4. JOG Mode and Operation
 
-#### `jog_angle(joint_id, direction, speed)`
+#### `jog_angle(joint_id, direction, speed, _async=False)`
 
-- **function:** jog control angle
-- **Parameters**:
-  - `joint_id`: Represents the joints of the robotic arm, represented by joint IDs ranging from 1 to 6
-  - `direction(int)`: To control the direction of movement of the robotic arm, input `0` as negative value movement and input `1` as positive value movement
-  - `speed`: 1 ~ 100
-- **Return value:**
-  - `1`: complete
-
-#### `jog_coord(coord_id, direction, speed)`
-
-- **function:** jog control coord.
+- **Function:** Jog a joint.
 - **Parameters:**
-  - `coord_id`: (`int`) Coordinate range of the robotic arm: 1~6
-  - `direction`: (`int`) To control the direction of machine arm movement, `0` - negative value movement, `1` - positive value movement
-  - `speed`: 1 ~ 100
+  - `joint_id (int)`: Joint ID, 1–6.
+  - `direction (int)`: `0` for negative; `1` for positive.
+  - `speed (int)`: Movement speed, 1–100.
+  - `_async (bool)`: `True` sends the command asynchronously. Default: `False`.
 - **Return value:**
-  - `1`: complete
+  - `1`: Complete.
+  - `None`: Asynchronous command sent.
 
-#### `jog_rpy(end_direction, direction, speed)`
+#### `jog_coord(coord_id, direction, speed, _async=False)`
 
-- **function:** Rotate the end around a fixed axis in the base coordinate system
+- **Function:** Jog a coordinate axis.
 - **Parameters:**
-  - `end_direction`: (`int`) Roll, Pitch, Yaw (1-3)
-  - `direction`: (`int`) To control the direction of machine arm movement, `1` - forward rotation, `0` - reverse rotation
-  - `speed`: (`int`) 1 ~ 100
+  - `coord_id (int)`: Coordinate ID, 1–6.
+  - `direction (int)`: `0` for negative; `1` for positive.
+  - `speed (int)`: Movement speed, 1–100.
+  - `_async (bool)`: `True` sends the command asynchronously. Default: `False`.
 - **Return value:**
-  - `1`: complete
+  - `1`: Complete.
+  - `None`: Asynchronous command sent.
 
-#### `jog_increment_angle(joint_id, increment, speed)`
+#### `jog_rpy(end_direction, direction, speed, _async=False)`
 
-- **function:** Angle step, single joint angle increment control
-- **Parameters**:
-  - `joint_id`: 1-6
-  - `increment`: Incremental movement based on the current position angle
-  - `speed`: 1 ~ 100
+- **Function:** Jog the end effector around a fixed axis of the base frame.
+- **Parameters:**
+  - `end_direction (int)`: `1`–`3` select roll, pitch, and yaw.
+  - `direction (int)`: `0` for reverse rotation; `1` for forward rotation.
+  - `speed (int)`: Movement speed, 1–100.
+  - `_async (bool)`: `True` sends the command asynchronously. Default: `False`.
 - **Return value:**
-  - `1`: completed
+  - `1`: Complete.
+  - `None`: Asynchronous command sent.
 
-#### `jog_increment_coord(id, increment, speed)`
+#### `jog_increment_angle(joint_id, increment, speed, _async=False)`
 
-- **function:** Coord step, single coord increment control
-- **Parameters**:
-  - `id`: axis 1-6
-  - `increment`: Incremental movement based on the current position coord
-  - `speed`: 1 ~ 100
+- **Function:** Move a joint by an angle increment.
+- **Parameters:**
+  - `joint_id (int)`: Joint ID, 1–6.
+  - `increment (int | float)`: Angle increment from the current position.
+  - `speed (int)`: Movement speed, 1–100.
+  - `_async (bool)`: `True` sends the command asynchronously. Default: `False`.
 - **Return value:**
-  - `1`: completed
+  - `1`: Complete.
+  - `None`: Asynchronous command sent.
+
+#### `jog_increment_coord(id, increment, speed, _async=False)`
+
+- **Function:** Move along a coordinate axis by an increment.
+- **Parameters:**
+  - `id (int)`: Coordinate ID, 1–6.
+  - `increment (int | float)`: Coordinate increment from the current position.
+  - `speed (int)`: Movement speed, 1–100.
+  - `_async (bool)`: `True` sends the command asynchronously. Default: `False`.
+- **Return value:**
+  - `1`: Complete.
+  - `None`: Asynchronous command sent.
 
 #### `set_encoder(joint_id, encoder, speed)`
 
@@ -468,17 +474,13 @@ mc.send_angle(1, 40, 20)
 
 - **Return value:** (`int`) Joint potential value
 
-#### `set_encoders(encoders, speed)`
+#### `set_encoders(encoders, sp)`
 
-- **function**: Set the six joints of the manipulator to execute synchronously to the specified position.
-
-- **Parameters**
-
-  - `joint_id`: (`int`) 1-6
-  - `encoder`: 0 ~ 4096
-  - `speed`: 1 ~ 100
-- **Return value:**
-  - `1`: complete
+- **Function:** Send target encoder values to all six joints.
+- **Parameters:**
+  - `encoders (list)`: Six encoder values, each in the range 0–4096.
+  - `sp (int)`: Movement speed, 1–100.
+- **Return value:** `1`: Complete.
 
 #### `get_encoders()`
 
@@ -519,7 +521,7 @@ mc.send_angle(1, 40, 20)
   - `angle`: Refer to the limit information of the corresponding joint in the [send_angle()](#send_angleid-degree-speed) interface, which must not be greater than the maximum value
 - **Return value:**
   - `1`: complete
-  
+
 ### 6. Joint motor control
 
 #### `is_servo_enable(servo_id)`
@@ -541,59 +543,57 @@ mc.send_angle(1, 40, 20)
 
 #### `set_servo_calibration(servo_id)`
 
-- **function:** The current position of the calibration joint actuator is the angle zero point
-- **Parameters**:
-  - `servo_id`: 1 - 6
-- **Return value:**
-  - `1`: complete
+- **Function:** Set the current joint position as the angle zero point, corresponding to encoder value 2048.
+- **Parameters:**
+  - `servo_id (int)`: Joint ID, 1–6.
+- **Return value:** `1`: Complete.
 
-#### `release_servo(servo_id)`
+#### `release_servo(servo_id, mode=None)`
 
-- **function:** Set the specified joint torque output to turn off
-- **Parameters**:
-  - `servo_id`: 1 ~ 6
+- **Function:** Release a joint servo.
+- **Parameters:**
+  - `servo_id (int)`: Joint ID, 1–6.
+  - `mode (int | None)`: Releases with damping by default. Use `1` to release without damping.
 - **Return value:**
-  - `1`: release successful
-  - `0`: release failed
-  - `-1`: error
+  - `1`: Released.
+  - `0`: Release failed.
+  - `-1`: Error.
 
 #### `focus_servo(servo_id)`
 
-- **function**: Set the specified joint torque output to turn on
-- **Parameters**: `servo_id`: 1 ~ 6
+- **Function:** Power on a joint servo.
+- **Parameters:**
+  - `servo_id (int)`: Joint ID, 1–6.
 - **Return value:**
-  - `1`: focus successful
-  - `0`: focus failed
-  - `-1`: error
+  - `1`: Powered on.
+  - `0`: Power-on failed.
+  - `-1`: Error.
 
-#### `set_servo_data(servo_id, data_id,  value, mode=None）`
+#### `set_servo_data(servo_id, data_id, value, mode=None)`
 
-- **function:** Set the data parameters of the specified address of the steering gear
-- **Parameters**：
-  - `servo_id`: (`int`) joint id 1 - 6
-  - `data_id`: (`int`) Data address
-  - `value`: (`int`) 0 - 4096
-  - `mode`: 0 - indicates that value is one byte(default), 1 - 1 represents a value of two bytes.
-- **Return value:** 
-  - `1`: complete
+- **Function:** Set the parameter at a servo data address.
+- **Parameters:**
+  - `servo_id (int)`: Joint ID, 1–6. Use `7` for the gripper.
+  - `data_id (int)`: Data address.
+  - `value (int)`: Parameter value, 0–4096.
+  - `mode (int | None)`: `None` (default) or `0` for one byte; `1` for two bytes.
+- **Return value:** `1`: Complete.
 
-#### `get_servo_data(servo_id, data_id, mode=None）`
+#### `get_servo_data(servo_id, data_id, mode=None)`
 
-- **function:** Read the data parameter of the specified address of the steering gear.
-- **Parameters**：
-  - `servo_id`: (`int`) joint id 1 - 6
-  - `data_id`: (`int`) Data address
-  - `mode`: 0 - indicates that value is one byte(default), 1 - 1 represents a value of two bytes.
-- **Return value:** 0 ~ 4096
+- **Function:** Read the parameter at a servo data address.
+- **Parameters:**
+  - `servo_id (int)`: Joint ID, 1–6. Use `7` for the gripper.
+  - `data_id (int)`: Data address.
+  - `mode (int | None)`: `None` (default) or `0` for one byte; `1` for two bytes.
+- **Return value:** `int` Parameter value, 0–4096.
 
-#### `joint_brake(joint_id）`
+#### `joint_brake(joint_id)`
 
-- **function:** Make it stop when the joint is in motion, and the buffer distance is positively related to the existing speed
-- **Parameters**：
-  - `joint_id`: (`int`) joint id 1 - 6
-
-- **Return value:**
-  - `1`: complete
+- **Function:** Stop a moving joint. The braking distance increases with the current speed.
+- **Parameters:**
+  - `joint_id (int)`: Joint ID, 1–6.
+- **Return value:** `1`: Complete.
 
 ### 7. 9g Servo
 
@@ -634,109 +634,75 @@ mc.send_angle(1, 40, 20)
 
 #### `backup_servo_params(servo_id)`
 
-- **Function**: Backs up servo parameters. Requires firmware version 7.4.0 or higher. (Confirms the use of existing parameters.)
-- **Parameters**:
-
-  - `servo_id (int)`: Servo ID; range: 1 ~ 6; 254 - all servos.
-
-- **Return Value**:
-  - `1`: Complete.
+- **Function:** Back up servo parameters. Requires firmware later than 7.4.0.
+- **Parameters:**
+  - `servo_id (int)`: Servo ID, 1–6. Use `254` for all servos.
+- **Return value:** `1`: Complete.
 
 #### `restore_servo_params(servo_id)`
 
-- **Function**: Restores servo parameters. Requires firmware version 7.4.0 or higher. (Effective only if a parameter backup has previously been performed.)
-- **Parameters**:
-
-  - `servo_id (int)`: Servo ID; range: 1 ~ 6; 254 - all servos.
-
-- **Return Value**:
-  - `1`: Complete.
+- **Function:** Restore backed-up servo parameters. Requires firmware later than 7.4.0.
+- **Parameters:**
+  - `servo_id (int)`: Servo ID, 1–6. Use `254` for all servos.
+- **Return value:** `1`: Complete.
 
 ### 9. Robotic arm end IO control
 
-#### `set_color(r, g, b)`
+#### `set_color(r=0, g=0, b=0)`
 
-- **function**: Set the color of the end light of the robotic arm
+- **Function:** Set the end light color.
+- **Parameters:**
+  - `r (int)`: Red component, 0–255.
+  - `g (int)`: Green component, 0–255.
+  - `b (int)`: Blue component, 0–255.
+- **Return value:** `1`: Complete.
 
-- **Parameters**:
-
-  - `r (int)`: 0 ~ 255
-
-  - `g (int)`: 0 ~ 255
-
-  - `b (int)`: 0 ~ 255
-- **Return value**：
-  - `1`: complete
-  
 #### `set_digital_output(pin_no, pin_signal)`
 
-- **function:** set IO statue
-- **Parameters**
-  - `pin_no` (int): Pin number
-  - `pin_signal` (int): 0 / 1
-- **Return value**：
-  - `1`: complete
+- **Function:** Set the output level of an Atom pin.
+- **Parameters:**
+  - `pin_no (int)`: Atom output pin `23` or `33`.
+  - `pin_signal (int)`: `0` for low; `1` for high.
+- **Return value:** `1`: Complete.
 
 #### `get_digital_input(pin_no)`
 
-- **function:** read IO statue
-- **Parameters**: `pin_no` (int)
-- **Return value**: signal
+- **Function:** Read the input level of an Atom pin.
+- **Parameters:**
+  - `pin_no (int)`: Atom input pin `19` or `22`.
+- **Return value:**
+  - `0`: Low.
+  - `1`: High.
 
 #### `set_pin_mode(pin_no, pin_mode)`
 
-- **function:** Set the state mode of the specified pin in atom.
-- **Parameters**
-  - `pin_no` (int): Pin number
-  - `pin_mode` (int): 0 - input, 1 - output, 2 - input_pullup
-- **Return value**：
-  - `1`: complete
+- **Function:** Set the mode of an Atom pin.
+- **Parameters:**
+  - `pin_no (int)`: Atom pin number.
+  - `pin_mode (int)`: `0` for input, `1` for output, or `2` for pull-up input.
+- **Return value:** `1`: Complete.
 
 ### 10. Robotic arm end gripper control
 
-#### `set_gripper_state(flag, speed, _type_1=None)`
+#### `set_gripper_state(flag, speed, _type_1=None, is_torque=None)`
 
-- **function**: Adaptive gripper enable
+- **Function:** Open, close, or release the gripper at the specified speed.
+- **Parameters:**
+  - `flag (int)`: `0` opens, `1` closes, and `254` releases the gripper.
+  - `speed (int)`: Gripper speed, 0–100.
+  - `_type_1 (int | None)`: `1` adaptive (default), `2` five-finger dexterous hand, `3` parallel, `4` flexible.
+  - `is_torque (int | None)`: `0` for a non-force-controlled gripper; `1` for a force-controlled gripper. Requires Atom firmware 6.5 or later.
+- **Return value:** `1`: Complete.
 
-- **Parameters**:
+#### `set_gripper_value(gripper_value, speed, gripper_type=None, is_torque=None)`
 
-  - `flag (int) `: 0 - open 1 - close, 254 - release
-
-  - `speed (int)`: 0 ~ 100
-
-  - `_type_1 (int)`:
-
-    - `1` : Adaptive gripper (default state is 1)
-
-    - `2` : A nimble hand with 5 fingers
-
-    - `3` : Parallel gripper
-
-    - `4` : Flexible gripper
-- **Return value**：
-  - `1`: complete
-
-#### `set_gripper_value(gripper_value, speed, gripper_type=None)`
-
-- **function**: Set the gripper value
-
-- **Parameters**:
-
-  - `gripper_value (int) `: 0 ~ 100
-
-  - `speed (int)`: 0 ~ 100
-
-  - `gripper_type (int)`:
-
-    - `1` : Adaptive gripper (default state is 1)
-
-    - `2` : A nimble hand with 5 fingers
-
-    - `3` : Parallel gripper
-
-    - `4` : Flexible gripper
-- **Return value**：
-  - `1`: complete
+- **Function:** Move the gripper to the target position at the specified speed.
+- **Parameters:**
+  - `gripper_value (int)`: Target position, 0–100.
+  - `speed (int)`: Gripper speed, 0–100.
+  - `gripper_type (int | None)`: `1` adaptive (default), `3` parallel, `4` flexible.
+  - `is_torque (int | None)`: `0` for a non-force-controlled gripper; `1` for a force-controlled gripper. Requires Atom firmware 6.5 or later.
+- **Return value:** `1`: Complete.
 
 #### `gripper_stop()`
 
@@ -758,16 +724,13 @@ mc.send_angle(1, 40, 20)
   - `1`: is moving
   - `-1`: error data
 
-#### `get_gripper_value()`
+#### `get_gripper_value(gripper_type=1)`
 
-- **function**: Get the value of gripper
-- **Parameters**:
-  - `gripper_type`: (int) default 1
-    - 1: Adaptive gripper
-    - 3: Parallel gripper
-    - 4: Flexible gripper
-- **Return value**：gripper value (int)
-  
+- **Function:** Read the current gripper position.
+- **Parameters:**
+  - `gripper_type (int)`: Optional. `1` adaptive (default), `3` parallel, `4` flexible.
+- **Return value:** `int` Current gripper position.
+
 #### `set_pwm_output(channel, frequency, pin_val)`
 
 - **function**: PWM control
@@ -811,54 +774,15 @@ mc.send_angle(1, 40, 20)
 - **Return value**: 
   - `1`: complete
 
-### 11. Set bottom IO input/output status
+#### `is_torque_gripper()`
 
-#### `set_basic_output(pin_no, pin_signal)`
-
-- **function**：Set Base IO Output
-- **Parameters**：
-  - `pin_no` (`int`) Pin port number
-  - `pin_signal` (`int`): 0 - low. 1 - high
-
-#### `get_basic_input(pin_no)`
-
-- **function:** Read base IO input
-- **Parameters:**
-  - `pin_no` (`int`) pin number
-- **Return value:** 0 - low. 1 - high
-
-### 12. WLAN Setting
-
-#### `set_ssid_pwd(account, password)`
-
-- **function:** Change connected wifi. (Apply to m5)
-- **Parameters:**
-  - `account` (`str`) new wifi account
-  - `password` (`str`) new wifi password
+- **Function:** Check whether the gripper is force-controlled.
 - **Return value:**
-   - `1`: complete
+  - `1`: Force-controlled gripper.
+  - `0`: Non-force-controlled gripper.
+  - `-1`: Unknown gripper type or firmware version read failed.
 
-#### `get_ssid_pwd()`
-
-- **function:** Get connected wifi account and password. (Apply to m5)
-- **Return value:** (account, password)
-
-#### `set_server_port(port)`
-
-- **function:** Change the connection port of the server
-- **Parameters:**
-  - `port` (`int`) The new connection port of the server.
-- **Return value:**
-   - `1`: complete
-
-### 13. TOF
-
-#### `get_tof_distance()`
-
-- **function:** Get the detected distance (Requires external distance detector)
-- **Return value:** (int) The unit is mm.
-
-### 14. Communication mode
+### 11. Communication mode
 
 #### `set_transponder_mode(mode)`
 
@@ -870,13 +794,12 @@ mc.send_angle(1, 40, 20)
 
 #### `get_transponder_mode()`
 
-- **function:** Get basic communication mode
-- **Parameters:**
+- **Function:** Read the serial transmission mode.
 - **Return value:**
-   - `1`: Open transparent 
-   - `0`: Turn off transparent transmission
+  - `1`: Transparent transmission enabled; checks all data.
+  - `0`: Transparent transmission disabled.
 
-### 15. Cartesian space coordinate parameter setting
+### 12. Cartesian space coordinate parameter setting
 
 #### `set_tool_reference(coords)`
 
@@ -886,7 +809,7 @@ mc.send_angle(1, 40, 20)
 - **Return value:** 
   - `1`: complete
 
-#### `get_tool_reference(coords)`
+#### `get_tool_reference()`
 
 - **function:** Get tool coordinate system.
 - **Return value:** (`list`) [x, y, z, rx, ry, rz]
@@ -906,15 +829,17 @@ mc.send_angle(1, 40, 20)
 
 #### `set_reference_frame(rftype)`
 
-- **function:** Set base coordinate system.
-- **Parameters：**`rftype`: 0 - base 1 - tool.
-- **Return value:**
-   - `1`: complete
+- **Function:** Set the reference frame.
+- **Parameters:**
+  - `rftype (int)`: `0` for the base frame (default); `1` for the tool frame.
+- **Return value:** `1`: Complete.
 
 #### `get_reference_frame()`
 
-- **function:** Get base coordinate system.
-- **Return value:** (`list`) [x, y, z, rx, ry, rz].
+- **Function:** Read the reference frame.
+- **Return value:**
+  - `0`: Base frame.
+  - `1`: Tool frame.
 
 #### `set_movement_type(move_type)`
 
@@ -946,27 +871,24 @@ mc.send_angle(1, 40, 20)
   - `0` - flange
   - `1` - tool
 
+### 13. Local GPIO
 
-### 16. Raspberry pi -- GPIO
+These methods control GPIO on the host running Python. The host must support `RPi.GPIO`.
 
 #### `gpio_init()`
 
-- **function**: Init GPIO module, and set BCM mode.
-- **Return value:**
-   - `1`: complete
+- **Function:** Initialize the GPIO module in BCM mode.
+- **Return value:** `None`: No return value.
 
 #### `gpio_output(pin, v)`
 
-- **function**: Set GPIO port output value.
+- **Function:** Set a local GPIO output level.
+- **Parameters:**
+  - `pin (int)`: Pin number.
+  - `v (int)`: `0` for low; `1` for high.
+- **Return value:** `None`: No return value.
 
-- **Parameters**
-
-  - `pin` (`int`) Pin number.
-  - `v` (`int`): 0 / 1
-- **Return value:**
-   - `1`: complete
-
-### 17. utils (module)
+### 14. utils (module)
 
 This module supports some helper methods. Use the code entered at the beginning of the file to import the module:
 
@@ -982,14 +904,14 @@ from pymycobot import utils
 
 #### `utils.detect_port_of_basic()`
 
-- **Function**: Return the first detected serial port number of M5 Basic. (Only one serial port number will be returned)
-
-- **Return value:** Return the detected port number. If no serial port number is detected, it will return: None
+- **Function:** Find the serial port of the first detected M5 Basic.
+- **Return value:**
+  - `str` Serial port of the detected M5 Basic.
+  - `None`: No port detected.
 
 ## MyCobot 280 Socket
 
 > Note:
-> raspberryPi version Only supports python3
 > The robotic arm that uses this class of premise has a server and has been turned on.
 
 Use TCP/IP to control the robotic arm
@@ -1011,11 +933,12 @@ mc.send_angles([0,0,0,0,0,0],20)
 
 ### Server
 
-Server file is in the `demo folder`,For details, please check the `Server_280.py` file in the demo folder
-
-For Arduino UNO Q with the Bridge RPC socket server, use `Server_280_UNOQ.py`. This server calls `XferBridgeMsg` internally and does not depend on the `/dev/mycobot` serial device. The client still uses `MyCobot280Socket(ip, 9000)`, and the socket read timeout can be configured with the `timeout` parameter when needed.
+The server uses `Server_280.py`. See the [TCP/IP guide](7_TCPIP.md) for setup.
 
 ### socket control
+
+These methods control the host GPIO on a Socket server that supports GPIO.
+
 
 > Note:
 > Most of the methods are the same as the class MyCobot280, only the new methods are listed here.
@@ -1023,11 +946,9 @@ For Arduino UNO Q with the Bridge RPC socket server, use `Server_280_UNOQ.py`. T
 
 #### `set_gpio_mode(mode)`
 
-- **function**: Set pin coding method.
-
-- **Parameters**
-
-  - `mode` (`str`) "BCM" or "BOARD".
+- **Function:** Set the pin numbering mode on the Socket server.
+- **Parameters:**
+  - `mode (str)`: `BCM` or `BOARD`.
 
 #### `set_gpio_out(pin_no, mode)`
 

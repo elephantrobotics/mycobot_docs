@@ -31,13 +31,13 @@ pip install pyserial pymycobot
 Edit the 280_draw_gcode.py file
 
 ```python
-# Change COM14 to the actual port number detected by your computer
+# Replace COM14 with the actual serial port.
 import time
-from pymycobot import MyCobot280 # import mycobot library,if don't have, first 'pip install pymycobot'
+from pymycobot import MyCobot280  # import mycobot library,if don't have, first 'pip install pymycobot'
 
 # use PC and M5 control
-mc = MyCobot280('COM14', 115200) # WINDOWS use, need check port number when you PC
-# mc = MyCobot280('/dev/ttyUSB0',115200) # VM linux use
+mc = MyCobot280('COM14', 115200)  # WINDOWS use ，need check port number when you PC
+# mc = MyCobot280('/dev/ttyUSB0', 115200)       # Linux example
 time.sleep(0.5)
 ...
 ```
@@ -49,7 +49,7 @@ python 280_draw_gcode.py
 
 Then, according to the terminal prompt, enter different numbers to select different patterns:
 
-```bash
+```text
 1-square
 2-triangle
 3-five point star
@@ -59,6 +59,8 @@ Then, according to the terminal prompt, enter different numbers to select differ
 > Note: The initial point of the robot arm can be changed by yourself, but the posture of the J6 joint must be vertically downward, and the speed can also be changed by yourself, the default is 100 mm per second.
 
 ```python
+...
+
 # Send the initial point angle of the robot arm, the speed is 50,
 # it can be customized and modified, as long as the end is facing down
 mc.send_angles([0, -40, -130, 80, 0, 50], 50)

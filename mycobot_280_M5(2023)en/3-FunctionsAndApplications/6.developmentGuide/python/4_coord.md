@@ -11,83 +11,82 @@ It is mainly used to realize intelligent route planning to let the robot arm mov
 
 **send_coord(id,coord,speed)**
 
-- **Function:** Send a single coordinate value to the robot for movement
+- **Function:** Set the target value for one coordinate axis.
 - **Parameter description:**
-  - `id`: Represents the coordinate of the robot. Represented by numbers 1-6,for example, the X axis can be filled in 1, the Y can be filled in 2, and so on
-
-  - `coord`: Enter the coordinate value you want to reach
-
-  - `speed`: Indicates the speed of the robot movement, the range is 1-100
-- **Return value:** 1
+  - `id (int)`: Axis ID, 1–6, in the order `[x, y, z, rx, ry, rz]`.
+  - `coord (int | float)`: Target position in millimeters or orientation in degrees.
+  - `speed (int)`: Movement speed, 1–100.
+- **Return value:** `1`: Complete.
 
 ### Multi-parameter coordinates
 
 **get_coords()**
 
-- **Function:** Get current coordinates and posture
-- **Return value:** `list` contains a list of coordinates and postures, length is 6, in order `[x, y, z, rx, ry, rz]`
+- **Function:** Read the current position and orientation.
+- **Return value:** `list` Six coordinates in the base frame: `[x, y, z, rx, ry, rz]`.
 
 **send_coords(coords, speed, mode)**
 
-- **Function:** Send the overall coordinates and posture, and let the robot head move from the original point to the point you specify.
+- **Function:** Set the target position and orientation.
 - **Parameter description:**
-  - `coords`: [x,y,z,rx,ry,rz] coordinate value, length is 6
-
-  - `speed`: Indicates the speed of the robot movement, the range is 1-100
-  - `mode`: ( `int`): The value is limited to 0 and 1.
-    - 0 means that the path of the robot head is nonlinear, that is, the route is randomly planned, as long as the robot head moves to the specified point while maintaining the specified posture.
-    - 1 means that the path of the robot head is linear, that is, the intelligent planning route allows the robot head to move to the specified point in a straight line.
-- **Return value:** 1
+  - `coords (list)`: Six target coordinates: `[x, y, z, rx, ry, rz]`.
+  - `speed (int)`: Movement speed, 1–100.
+  - `mode (int | None)`: Motion mode: `0` for nonlinear motion or `1` for linear motion. Default: `None`.
+- **Return value:** `1`: Complete.
 
 **set_tool_reference(coords)**
 
-- **Function:** Set the tool coordinate system.
+- **Function:** Set the tool coordinate frame.
 - **Parameter description:**
-  - `coords`:
-    - Six axes: [x,y,z,rx,ry,rz] coordinate values, length 6, x,y,z range -280 ~ 280, rx,ry,yz range -314 ~ 314
-- **Return value:** 1
+  - `coords (list)`: `[x, y, z, rx, ry, rz]`. Position: −280 to 280 mm; orientation: −180 to 180°.
+- **Return value:** `1`: Complete.
 
 **get_tool_reference()**
 
-- **Function:** Get the tool coordinate system.
-- **Return value:** Return a coordinate list with a length of 6
+- **Function:** Read the tool coordinate frame.
+- **Return value:** `list` Tool frame coordinates: `[x, y, z, rx, ry, rz]`.
 
 **get_world_reference()**
 
-- **Function:** Get the world coordinate system.
-- **Return value:** Return a coordinate list with a length of 6
+- **Function:** Read the world coordinate frame.
+- **Return value:** `list` World frame coordinates: `[x, y, z, rx, ry, rz]`.
 
 **set_world_reference(coords)**
 
-- **Function:** Set the world coordinate system.
+- **Function:** Set the world coordinate frame.
 - **Parameter description:**
-  - `coords`:
-    - Six axes: [x,y,z,rx,ry,rz] coordinate values, length is 6, x,y,z range is -280 ~ 280, rx,ry,yz range is -314 ~ 314
-- **Return value:** 1
+  - `coords (list)`: `[x, y, z, rx, ry, rz]`. Position: −280 to 280 mm; orientation: −3.14 to 3.14 rad.
+- **Return value:** `1`: Complete.
 
 **set_reference_frame(rftype)**
 
-- **Function:** Set the base coordinate system.
+- **Function:** Set the reference frame.
 - **Parameter description:**
-  - `rftype`: 0 - base coordinate system (default), 1 - world coordinate system
-- **Return value:** 1
+  - `rftype (int)`: `0` for the base frame (default) or `1` for the tool frame.
+- **Return value:** `1`: Complete.
 
 **get_reference_frame()**
 
-- **Function:** Get the base coordinate system.
-- **Return value:** 0 - base coordinate system, 1 - world coordinate system, -1 - communication failed
+- **Function:** Read the selected reference frame.
+- **Return value:**
+  - `0`: Base frame.
+  - `1`: Tool frame.
+  - `-1`: Communication failed.
 
 **set_end_type(end)**
 
-- **Function:** Set the end coordinate system.
+- **Function:** Set the end-effector frame.
 - **Parameter description:**
-  - `end`: 0 - flange (default), 1 - tool
-- **Return value:** 1
+  - `end (int)`: `0` for the flange (default) or `1` for the tool.
+- **Return value:** `1`: Complete.
 
 **get_end_type()**
 
-- **Function:** Get the end coordinate system.
-- **Return value:** 0 - flange (default), 1 - tool, -1 - communication failed
+- **Function:** Read the selected end-effector frame.
+- **Return value:**
+  - `0`: Flange (default).
+  - `1`: Tool.
+  - `-1`: Communication failed.
 
 ### Example use
 
@@ -95,41 +94,42 @@ It is mainly used to realize intelligent route planning to let the robot arm mov
 from pymycobot.mycobot280 import MyCobot280
 import time
 
-# MyCobot280 class initialization requires two parameters:
-# The first is the serial port string, such as:
-    # linux: "/dev/ttyUSB0"
-    # windows: "COM3"
-    # The second is the baud rate:
-    # M5 version: 115200
-    # For example:
-        # mycobot-M5:
-            # linux:
-            # mc = MyCobot280("/dev/ttyUSB0", 115200)
-            # windows:
-            # mc = MyCobot280("COM3", 115200)
-
-# Initialize a MyCobot280 object
-# The following is the object code for the Windows version
+# MyCobot280 takes the serial port and baud rate.
+# Serial port examples:
+#       linux： "/dev/ttyUSB0"
+#       windows: "COM3"
+# Baud rate:
+# M5 baud rate: 115200.
+# Examples:
+#       mycobot-M5:
+#           linux:
+#              mc = MyCobot280("/dev/ttyUSB0", 115200)
+#           windows:
+#              mc = MyCobot280("COM3", 115200)
+#
+# Create a MyCobot280 instance.
+# Connect using the Windows serial port.
 mc = MyCobot280("COM3", 115200)
 
 if mc.get_fresh_mode() != 1:
   mc.set_fresh_mode(1)
   
-# Get the current head coordinates and posture
+# Read the current coordinates and orientation.
 coords = mc.get_coords()
 print(coords)
-# # Intelligently plan the route, so that the head reaches the coordinates [57.0, -107.4, 316.3] in a linear manner, and maintains the posture [-93.81, -12.71, -163.49], with a speed of 80mm/s
+
+# Move to the target coordinates and orientation along a straight line.
 mc.send_coords([57.0, -107.4, 316.3, -93.81, -12.71, -163.49], 80, 1)
 
-# Set the waiting time to 1.5 seconds
+# Wait 1.5 seconds.
 time.sleep(1.5)
 
-# Intelligently plan the route, let the head reach the coordinates [-13.7, -107.5, 223.9] in a linear manner, and maintain the posture [165.52, -75.41, -73.52], with a speed of 80mm/s
+# Move to the target coordinates and orientation along a straight line.
 mc.send_coords([-13.7, -107.5, 223.9, 165.52, -75.41, -73.52], 80, 1)
 
-# Set the waiting time to 1.5 seconds
+# Wait 1.5 seconds.
 time.sleep(1.5)
 
-# Only change the x coordinate of the head, set the x coordinate of the head to -40. Let it intelligently plan the route and move the head to the changed position, with a speed of 70mm/s
+# Change only the end-effector X coordinate.
 mc.send_coord(1, -40, 70)
 ```

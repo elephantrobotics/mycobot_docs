@@ -1,6 +1,6 @@
 # Environment setup
 
-pymycobot is a Python package for serial communication with myCobot, supporting Python2, Python3.5 and later versions.
+pymycobot is a Python package for serial communication with myCobot. This guide uses Python 3.10.
 
 Before using pymycobot to control the robot arm, you need to build a Python environment. The following is a detailed description of Python download and installation.
 
@@ -140,8 +140,8 @@ After PyCharm is installed, enter the software and create the first program.
 * **M5 version** The Basic at the bottom needs to burn minirobot. After the burning is completed, select the **Transponder** function (this function is used to receive and forward the instructions sent by the Basic at the bottom to perform the target action), click `Press A`, and the **Atom: OK** prompt message appears, which means success. In addition, the latest version of atomMain is burned in the Atom at the end of the M5 version. It is burned by default at the factory, and there is no need to burn it yourself.
 * pymycobot installation. Open a console terminal (shortcut Win+R, enter cmd to enter the terminal), and enter the following command:
 
-```python
-pip install pymycobot --upgrade --user
+```bat
+python -m pip install --upgrade --user pymycobot
 ```
 
 <img src="../../../resources\3-FunctionsAndApplications\6.developmentGuide\python\build/pymycobot安装.jpg" style="zoom: 67%;" />
@@ -152,18 +152,10 @@ The following words appear, indicating that the pymycobot package has been succe
 
 * Source code installation. Open a console terminal (shortcut Win+R, enter cmd to enter the terminal), enter the following command to install:
 
-```python
-git clone https://github.com/elephantrobotics/pymycobot.git <your-path>
-#Where <your-path> fills in your installation address, if not filled in, the current path is used by default
-
-cd <your-path>/pymycobot
-#Enter the pymycobot folder of the download package
-
-#Run one of the following commands according to your python version
-# Install
-python2 setup.py install
-# or
-python3 setup.py install
+```bat
+git clone https://github.com/elephantrobotics/pymycobot.git
+cd pymycobot
+python -m pip install .
 ```
 
 ## Simple use of Python
@@ -173,7 +165,7 @@ After the above preparations are completed, start to control the robot arm throu
 First, open the PyCharm you installed, create a new Python file, enter the following code, and import our library:
 
 ```python
-from pymycobot.mycobot280 import MyCobot280
+from pymycobot import MyCobot280
 ```
 
 **Note:**
@@ -197,39 +189,36 @@ The following are the corresponding codes for myCobot.
 * **myCobot**
 
 ```python
-# demo.py
 from pymycobot.mycobot280 import MyCobot280
-
 import time
-#The above codes are required to be written, which means importing the project package
+# Import the required packages.
 
-# MyCobot280 class initialization requires two parameters:
-#   The first is the serial port string, such as:
-#       linux:  "/dev/ttyUSB0"
+# MyCobot280 takes the serial port and baud rate.
+# Serial port examples:
+#       linux： "/dev/ttyUSB0"
 #       windows: "COM3"
-#   The second is the baud rate:: 
-#       M5 version is:  115200
-#
-#    Example:
+# Baud rate:
+# M5 baud rate: 115200.
+# Examples:
 #       mycobot-M5:
 #           linux:
 #              mc = MyCobot280("/dev/ttyUSB0", 115200)
 #           windows:
 #              mc = MyCobot280("COM3", 115200)
 
-# Initiate MyCobot280
-# Create object code here for windows version
+# Create a MyCobot280 instance.
+# Connect using the Windows serial port.
 mc = MyCobot280("COM3", 115200)
 
 i = 7
-#loop 7 times
-while i > 0:                            
-    mc.set_color(0,0,255) #blue light on
-    time.sleep(2)    #wait for 2 seconds                
-    mc.set_color(255,0,0) #red light on
-    time.sleep(2)    #wait for 2 seconds
-    mc.set_color(0,255,0) #green light on
-    time.sleep(2)    #wait for 2 seconds
+# Repeat seven times.
+while i > 0:
+    mc.set_color(0,0,255)  # Turn on the blue LED.
+    time.sleep(2)  # Wait two seconds.
+    mc.set_color(255,0,0)  # Turn on the red LED.
+    time.sleep(2)  # Wait two seconds.
+    mc.set_color(0,255,0)  # Turn on the green LED.
+    time.sleep(2)  # Wait two seconds.
     i -= 1
 ```
 
@@ -237,7 +226,7 @@ If the following error message appears when executing the code, please check car
 ```
 Traceback (most recent call last):
   File "D:/python/Tms-GCN-edit/Tms-GCN-PyTorch/JointControl.py", line 24, in <module>
-    mc = MyCobot("COM7", 115200)
+    mc = MyCobot280("COM7", 115200)
   File "C:\Users\Lenovo\AppData\Roaming\Python\Python38\site-packages\pymycobot\mycobot.py", line 69, in __init__
     self._serial_port.open()
   File "C:\Users\Lenovo\AppData\Roaming\Python\Python38\site-packages\serial\serialwin32.py", line 64, in open

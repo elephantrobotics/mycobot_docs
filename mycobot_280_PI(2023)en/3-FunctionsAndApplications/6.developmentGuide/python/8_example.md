@@ -10,93 +10,100 @@ The following are various use cases and operation result videos. You can copy th
 from pymycobot.mycobot280 import MyCobot280
 
 import time
-#The above needs to be written at the beginning of the code, which means importing the project package
+# Import the required packages.
 
-# MyCobot280 class initialization requires two parameters: serial port and baud rate
+# MyCobot280 takes the serial port and baud rate.
 
-# Initialize a MyCobot280 object
-# The following is the object code for the PI version
+# Create a MyCobot280 instance.
+# Connect to the Raspberry Pi.
 mc = MyCobot280("/dev/ttyAMA0", 1000000)
 
 i = 7
-# Loop 7 times
+# Repeat seven times.
 while i > 0:
-mc.set_color(0,0,255) #Blue light on
-time.sleep(2) #Wait 2 seconds
-mc.set_color(255,0,0) #Red light on
-time.sleep(2) #Wait 2 seconds
-mc.set_color(0,255,0) #Green light on
-time.sleep(2) #Wait 2 seconds
-i -= 1
+    mc.set_color(0,0,255)  # Turn on the blue LED.
+    time.sleep(2)  # Wait two seconds.
+    mc.set_color(255,0,0)  # Turn on the red LED.
+    time.sleep(2)  # Wait two seconds.
+    mc.set_color(0,255,0)  # Turn on the green LED.
+    time.sleep(2)  # Wait two seconds.
+    i -= 1
 ```
+
+<video id="my-video-1" controls preload="metadata" width="100%">
+  <source src="../../../resource/3-FunctionsAndApplications/6.developmentGuide/python/example/2.1python控制RGB灯板01.mp4" type="video/mp4">
+</video>
 
 ## 2 Control the machine to return to the origin
 
 ```python
 from pymycobot.mycobot280 import MyCobot280
-# MyCobot280 class initialization requires two parameters: serial and baud rate
 
-# Initialize a MyCobot280 object
-# The following is the object code for PI version
+# MyCobot280 takes the serial port and baud rate.
+
+# Create a MyCobot280 instance.
+# Connect to the Raspberry Pi.
 mc = MyCobot280("/dev/ttyAMA0", 1000000)
 
-# Check if the robot can be programmed
+# Check that all six joint angles can be read.
+angles = mc.get_angles()
+if not isinstance(angles, list) or len(angles) != 6:
+    raise RuntimeError("Cannot read joint angles. Check the robot connection.")
 
-if mc.is_controller_connected() != 1:
-
-print("Please connect the robot correctly to write the program")
-
-exit(0)
-
-# Fine-tune the robot to ensure that all the ports are aligned
-
-# The alignment of the robot port is the standard. This is just an example
-
+# Align the joint marks before calibration.
+# Use the marks on your robot to align the joints.
 mc.send_angles([0, 0, 0, 0, 0, 0], 30)
 
-# Calibrate the position at this time. The calibrated angle position is [0,0,0,0,0,0] and the potential value is [2048,2048,2048,2048,2048,2048]
-
-# This for loop is equivalent to the set_gripper_ini() method
-
+# At the calibration pose, all joint angles are 0 and all encoder values are 2048.
 #for i in range(1, 7):
-
-#mc.set_servo_calibration(i)
+    #mc.set_servo_calibration(i)
 ```
+
+<video id="my-video-2" controls preload="metadata" width="100%">
+  <source src="../../../resource/3-FunctionsAndApplications/6.developmentGuide/python/example/2.2python控制机械回原点01.mp4" type="video/mp4">
+</video>
 
 ## 3 Single joint movement
 
 ```python
 from pymycobot import MyCobot280
+
 import time
 
-# The MyCobot280 class requires two parameters to be initialized: serial and baud rate
-# Create object code for PI version
+# MyCobot280 takes the serial port and baud rate.
+
+# Create a MyCobot280 instance.
+# Connect to the Raspberry Pi.
 mc=MyCobot280('/dev/ttyAMA0',1000000)
 
-# Robot arm recovery
+# Move the arm to the zero position.
 mc.send_angles([0, 0, 0, 0, 0, 0], 40)
 time.sleep(3)
 
-# Control joint 3 to move 70°
-mc.send_angle(Angle.J3.value,70,40)
+# Move joint 3 to 70 degrees.
+mc.send_angle(3,70,40)
 time.sleep(3)
 
-# Control joint 4 to move -70°
-mc.send_angle(Angle.J4.value,-70,40)
+# Move joint 4 to -70 degrees.
+mc.send_angle(4,-70,40)
 time.sleep(3)
 
-# Control joint 1 to move 90°
-mc.send_angle(Angle.J1.value,90,40)
+# Move joint 1 to 90 degrees.
+mc.send_angle(1,90,40)
 time.sleep(3)
 
-# Control joint 5 to move -90°
-mc.send_angle(Angle.J5.value,-90,40)
+# Move joint 5 to -90 degrees.
+mc.send_angle(5,-90,40)
 time.sleep(3)
 
-# Control joint 5 to move 90°
-mc.send_angle(Angle.J5.value,90,40)
+# Move joint 5 to 90 degrees.
+mc.send_angle(5,90,40)
 time.sleep(3)
 ```
+
+<video id="my-video-3" controls preload="metadata" width="100%">
+  <source src="../../../resource/3-FunctionsAndApplications/6.developmentGuide/python/example/2.3控制单关节运动01.mp4" type="video/mp4">
+</video>
 
 
 
@@ -105,74 +112,85 @@ time.sleep(3)
 ```python
 import time
 from pymycobot import MyCobot280
-# The MyCobot280 class requires two parameters to be initialized: serial and baud rate
-# Initialize a MyCobot280 object
-# 280-PI version object code
+# MyCobot280 takes the serial port and baud rate.
+
+# Create a MyCobot280 instance.
+# Connect to the Raspberry Pi.
 mc=MyCobot280('/dev/ttyAMA0',1000000)
-# Robot arm reset to zero
+# Move the arm to the zero position.
 mc.send_angles([0,0,0,0,0,0],50)
 time.sleep(2.5)
-# Control the different angles of rotation of multiple joints
+# Move multiple joints to different angles.
 mc.send_angles([90,45,-90,90,-90,90],50)
 time.sleep(2.5)
-# Robot arm reset to zero
+# Move the arm to the zero position.
+
 mc.send_angles([0,0,0,0,0,0],50)
 time.sleep(2.5)
-# Control the different angles of rotation of multiple joints
+# Move multiple joints to different angles.
 mc.send_angles([-90,-45,90,-90,90,-90],50)
 time.sleep(2.5)
 
 ```
+
+<video id="my-video-4" controls preload="metadata" width="100%">
+  <source src="../../../resource/3-FunctionsAndApplications/6.developmentGuide/python/example/2.4控制多个关节01.mp4" type="video/mp4">
+</video>
 
 ##  5 Control the robot arm to swing left and right
 
 ```python
 from pymycobot.mycobot280 import MyCobot280
 import time
-
-# PI version
+# Create a MyCobot280 instance.
+# Connect to the Raspberry Pi.
 mc = MyCobot280("/dev/ttyAMA0", 1000000)
-# Get the coordinates of the current position
+# Read the current coordinates and orientation.
 angle_datas = mc.get_angles()
 print(angle_datas)
 
-# Use a sequence to pass coordinate parameters to move the robot to the specified position
+# Send the target coordinates as a list.
 mc.send_angles([0, 0, 0, 0, 0, 0], 50)
 print(mc.is_paused())
-# Set the waiting time to ensure that the robot has reached the specified position
+# Wait for the movement to finish.
 # while not mc.is_paused():
 time.sleep(2.5)
 
-# Move joint 1 to position 90
-mc.send_angle(Angle.J1.value, 90, 50)
+# Move joint 1 to 90 degrees.
+mc.send_angle(1, 90, 50)
 
-# Set the waiting time to ensure that the robot has reached the specified position
+# Wait for the movement to finish.
 time.sleep(2)
 
-# Set the number of loops
+# Repeat the movement.
 num = 5
 
-# Let the robot swing left and right
+# Move the arm from side to side.
 while num > 0:
-    # Move joint 2 to position 50
+    # Move joint 2 to 50 degrees.
     mc.send_angle(2, 50, 50)
-    # Set the waiting time to ensure that the robot has reached the specified position
+    # Wait for the movement to finish.
     time.sleep(1.5)
-    # Move joint 2 to position -50
+    # Move joint 2 to -50 degrees.
     mc.send_angle(2, -50, 50)
-    # Set the waiting time to ensure that the robot has reached the specified position
+    # Wait for the movement to finish.
     time.sleep(1.5)
     num -= 1
-# Retract the robot arm. You can swing the robot arm manually, and then use the get_angles() function to get the coordinate sequence.
-# Use this function to make the robot arm reach the position you want.
-mc.send_angles([88.68, -138.51, 155.65, -128.05, -9.93, -15.29], 50)
+# Move the arm to a folded position. Read the joint angles to choose another pose.
+# Send the chosen joint angles.
+mc.send_angles([88.68, -138.51, 150, -128.05, -9.93, -15.29], 50)
 
-# Set the waiting time to ensure that the robot arm has reached the specified position
+# Wait for the movement to finish.
 time.sleep(2.5)
-# Relax the robot arm and swing it manually
+# Release the joints for manual movement.
 mc.release_all_servos()
 
+
 ```
+
+<video id="my-video-5" controls preload="metadata" width="100%">
+  <source src="../../../resource/3-FunctionsAndApplications/6.developmentGuide/python/example/2.5python控制机械臂左右摆动01.mp4" type="video/mp4">
+</video>
 
 ## 6 Controlling the robotic arm to dances
 
@@ -181,51 +199,59 @@ from pymycobot.mycobot280 import MyCobot280
 import time
 
 if __name__ == '__main__':
-# MyCobot280 class initialization requires two parameters: serial and baud rate
+    # MyCobot280 takes the serial port and baud rate.
 
-# Initialize a MyCobot280 object
-# PI version
- mc = MyCobot280("/dev/ttyAMA0",1000000)
-# Set the start time
-start = time.time()
-# Let the robot reach the specified position
-mc.send_angles([-1.49, 115, -153.45, 30, -33.42, 137.9], 80)
-# Determine whether it has reached the specified position
-while not mc.is_in_position([-1.49, 115, -153.45, 30, -33.42, 137.9], 0):
-    # Let the robot resume movement
-    mc.resume()
-    # Let the robot move for 0.5s
-    time.sleep(0.5)
-    # Pause the movement of the robot
-    mc.pause()
-    # Determine whether the movement has timed out
-    if time.time() - start > 3:
-        break
-# Set the start time
-start = time.time()
-# Let the movement last for 30 seconds
-while time.time() - start < 30:
-    # Let the robot reach this position quickly
-    mc.send_angles([-1.49, 115, -153.45, 30, -33.42, 137.9], 80)
-    # Set the color of the light to [0,0,50]
-    mc.set_color(0, 0, 50)
-    time.sleep(0.7)
-    # Let the robot reach this position quickly
-    mc.send_angles([-1.49, 55, -153.45, 80, 33.42, 137.9], 80)
-    # Set the color of the light to [0,50,0]
-    mc.set_color(0, 50, 0) 
-    time.sleep(0.7)
+    # Create a MyCobot280 instance.
+    # Connect to the Raspberry Pi.
+    mc = MyCobot280("/dev/ttyAMA0",1000000)
+    # Record the start time.
+    start = time.time()
+    # Move to the target position.
+    mc.send_angles([-1.49, 115, -150, 30, -33.42, 137.9], 80)
+    # Check whether the arm reached the target.
+    while True:
+        status = mc.is_in_position([-1.49, 115, -150, 30, -33.42, 137.9], 0)
+        if status == 1:
+            break
+        if status == -1:
+            raise RuntimeError("Cannot read the robot position status.")
+        # Resume movement.
+        mc.resume()
+        # Allow movement for 0.5 seconds.
+        time.sleep(0.5)
+        # Pause movement.
+        mc.pause()
+        # Check for a movement timeout.
+        if time.time() - start > 3:
+            raise TimeoutError("The robot did not reach the target position in time.")
+    # Record the start time.
+    start = time.time()
+    # Repeat the motion for 30 seconds.
+    while time.time() - start < 30:
+        # Move to the next position.
+        mc.send_angles([-1.49, 115, -150, 30, -33.42, 137.9], 80)
+        # Set the end light color.
+        mc.set_color(0, 0, 50)
+        time.sleep(0.7)
+        # Move to the next position.
+        mc.send_angles([-1.49, 55, -150, 80, 33.42, 137.9], 80)
+        # Set the end light color.
+        mc.set_color(0, 50, 0)
+        time.sleep(0.7)
 ```
+
+<video id="my-video-6" controls preload="metadata" width="100%">
+  <source src="../../../resource/3-FunctionsAndApplications/6.developmentGuide/python/example/2.6控制机械臂跳舞01.mp4" type="video/mp4">
+</video>
 
 ## 7 Gripper control
 
 ```python
 from pymycobot.mycobot280 import MyCobot280
 import time
-
 def gripper_test(mc):
     print("Start check IO part of api\n")
-    # Check if the gripper is moving
+    # Check whether the gripper is moving.
     flag = mc.is_gripper_moving()
     print("Is gripper moving: {}".format(flag))
     time.sleep(1)
@@ -234,58 +260,53 @@ def gripper_test(mc):
     # Use it when you are sure you need it.
     # Gripper has been initialized for a long time. Generally, there
     # is no need to change the method.
-    # mc.set_gripper_ini()
-    # Set joint point 1 to rotate to position 2048, speed 20
+    # Set joint 1 to encoder value 2048.
     mc.set_encoder(1, 2048, 20)
     time.sleep(2)
-    # Set six joint positions and let the robot arm rotate to the position at a speed of 20
-
+    # Send target encoder values to all six joints.
     mc.set_encoders([1024, 1024, 1024, 1024, 1024, 1024], 20)
-    # mc.set_encoders([2048, 2900, 2048, 2048, 2048, 2048], 20)
-    # mc.set_encoders([2048, 3000,3000, 3000, 2048, 2048], 50)
     time.sleep(3)
-    # Get the position information of joint point 1
+    # Read the encoder value of joint 1.
     print(mc.get_encoder(1))
-    # Set the gripper to rotate to the position of 2048
-    mc.set_encoder(7, 2048, 20)
-    time.sleep(3)
-    # Set the gripper to rotate to the position of 1300
-    mc.set_encoder(7, 1300, 20)
-    time.sleep(3)
-
-    # Let the gripper reach the state of 100 at a speed of 70
+    # Move the gripper to position 100 at speed 70.
     mc.set_gripper_value(100, 70)
     time.sleep(3)
-    # Let the gripper reach the state of 0 at a speed of 70
+    # Move the gripper to position 0 at speed 70.
     mc.set_gripper_value(0, 70)
     time.sleep(3)
 
     num=5
     while num>0:
-        # Set the state of the gripper to open the claws quickly at a speed of 70
+        # Open the gripper at speed 70.
         mc.set_gripper_state(0, 70)
         time.sleep(3)
-        # Set the state of the gripper to close the claws quickly at a speed of 70
+        # Close the gripper at speed 70.
         mc.set_gripper_state(1, 70)
         time.sleep(3)
         num-=1
 
-    # Get the value of the gripper
+    # Read the gripper position.
     print("")
     print(mc.get_gripper_value())
     # mc.release_all_servos()
 
 if __name__ == "__main__":
-# MyCobot280 class initialization requires two parameters: serial and baud rate
+    # MyCobot280 takes the serial port and baud rate.
 
-# Initialize a MyCobot280 object
-# PI version
-mc = MyCobot280('/dev/ttyAMA0', 1000000)
-# Move it to zero position
-mc.set_encoders([2048, 2048, 2048, 2048, 2048, 2048], 20)
-time.sleep(3)
-gripper_test(mc)
+    # Create a MyCobot280 instance.
+    # Connect to the Raspberry Pi.
+    mc = MyCobot280('/dev/ttyAMA0', 1000000)
+    # Move the arm to the zero position.
+
+    mc.set_encoders([2048, 2048, 2048, 2048, 2048, 2048], 20)
+    time.sleep(3)
+    gripper_test(mc)
+
 ```
+
+<video id="my-video-7" controls preload="metadata" width="100%">
+  <source src="../../../resource/3-FunctionsAndApplications/6.developmentGuide/python/example/2.7夹爪的安装与使用01.mp4" type="video/mp4">
+</video>
 
 ## 8 Suction pump control
 
@@ -295,59 +316,63 @@ gripper_test(mc)
 from pymycobot.mycobot280 import MyCobot280
 import time
 import RPi.GPIO as GPIO
+# MyCobot280 takes the serial port and baud rate.
 
-# The MyCobot280 class requires two parameters to initialize: serial and baud rate
-
-# Initialize a MyCobot280 object
-# The following is the object code for the PI version
-mc = MyCobot280('/dev/ttyAMA0',1000000)
-# The position of the robot arm movement
+# Create a MyCobot280 instance.
+# Connect to the Raspberry Pi.
+mc =MyCobot280('/dev/ttyAMA0',1000000)
+# Set the target position.
 angles = [
-[92.9, -10.1, -60, 5.8, -2.02, -37.7],
-[92.9, -53.7, -83.05, 50.09, -0.43, -38.75],
-[92.9, -10.1, -87.27, 5.8, -2.02, -37.7]
-]
-
-# Initialization
+            [92.9, -10.1, -60, 5.8, -2.02, -37.7],
+            [92.9, -53.7, -83.05, 50.09, -0.43, -38.75],
+            [92.9, -10.1, -87.27, 5.8, -2.02, -37.7]
+        ]
+# Initialize GPIO.
 GPIO.setmode(GPIO.BCM)
-# Pin 20/21 controls the solenoid valve and the exhaust valve respectively
+# Open the vent valve.
 GPIO.setup(20, GPIO.OUT)
 GPIO.setup(21, GPIO.OUT)
-# Turn on the suction pump
+
+# Turn on the suction pump.
 def pump_on():
-    # Open the solenoid valve
-    GPIO.output(20,0)
+    # Open the solenoid valve.
+    GPIO.output(20, 0)
 
-# Stop the suction pump
+# Turn off the suction pump.
 def pump_off():
-    # Close the solenoid valve
-    GPIO.output(20,1)
+    # Close the solenoid valve.
+    GPIO.output(20, 1)
     time.sleep(0.05)
-    # Open the exhaust valve
-    GPIO.output(21,0)
+    # Open the vent valve.
+    GPIO.output(21, 0)
     time.sleep(1)
-    GPIO.output(21,1)
+    GPIO.output(21, 1)
     time.sleep(0.05)
 
-# Robot arm recovery
+# Move the arm to the zero position.
 mc.send_angles([0, 0, 0, 0, 0, 0], 30)
 time.sleep(3)
 
-# Turn on the suction pump
+# Turn on the suction pump.
 pump_on()
 mc.send_angles(angles[2], 30)
 time.sleep(2)
 
-# Suction small objects
-mc.send_angles(angles[1], 30) 
-time.sleep(2) 
-mc.send_angles(angles[0], 30) 
+# Pick up the small block.
+mc.send_angles(angles[1], 30)
+time.sleep(2)
+mc.send_angles(angles[0], 30)
 time.sleep(2)
 mc.send_angles(angles[1], 30)
-time.sleep(2) 
-#Turn off the suction pump 
-pump_off() 
-mc.send_angles(angles[0], 40) 
+time.sleep(2)
+
+# Turn off the suction pump.
+pump_off()
+mc.send_angles(angles[0], 40)
 time.sleep(1.5)
+
 ```
 
+<video id="my-video-8" controls preload="metadata" width="100%">
+  <source src="../../../resource/3-FunctionsAndApplications/6.developmentGuide/python/example/2.8吸泵的安装与使用01.mp4" type="video/mp4">
+</video>

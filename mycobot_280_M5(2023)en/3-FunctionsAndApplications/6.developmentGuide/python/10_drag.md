@@ -2,7 +2,7 @@
 
 Trajectory recording (including adaptive grippers) and playback can be realized.
 
-> Python version drag teaching only supports Pi and Jetson Nano versions in 280, 270, and 320 models.
+> Python version drag teaching only supports Pi and Jetson Nano versions in 280, 270, and 320 models. The script requires the Linux terminal modules `termios` and `tty`.
 
 ## Usage:
 
@@ -10,7 +10,7 @@ Trajectory recording (including adaptive grippers) and playback can be realized.
 - 2. Copy the downloaded file to the robot system.
 - 3. Open the terminal and run the file:
 ```bash
-python drag_trial_teaching.py
+python3 drag_trial_teaching.py
 ```
 
 
