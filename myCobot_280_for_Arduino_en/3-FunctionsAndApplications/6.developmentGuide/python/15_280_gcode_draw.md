@@ -31,13 +31,13 @@ pip install pyserial pymycobot
 Edit the 280_draw_gcode.py file
 
 ```python
-# Change COM14 to the actual port number detected by your computer
+# Replace COM14 with the actual serial port.
 import time
-from pymycobot.mycobot280 import MyCobot280 # import mycobot library,if don't have, first 'pip install pymycobot'
+from pymycobot import MyCobot280  # import mycobot library,if don't have, first 'pip install pymycobot'
 
 # use PC and Arduino control
-mc = MyCobot280('COM14', 115200) # The baud rate is 115200 by default, and some boards are 1000000, please modify it according to the actual situation； WINDOWS use, need check port number when you PC
-# mc = MyCobot280('/dev/ttyUSB0',115200) # VM linux use
+mc = MyCobot280('COM14', 115200) # Use 115200 unless the board is configured for 1000000.  WINDOWS use ，need check port number when you PC
+# mc = MyCobot280('/dev/ttyUSB0',115200)           # VM linux use
 time.sleep(2)
 ...
 ```
@@ -49,7 +49,7 @@ python 280_draw_gcode.py
 
 Then, according to the terminal prompt, enter different numbers to select different patterns:
 
-```bash
+```text
 1-square
 2-triangle
 3-five point star
@@ -59,12 +59,21 @@ Then, according to the terminal prompt, enter different numbers to select differ
 > Note: The initial point of the robot arm can be changed by yourself, but the posture of the J6 joint must be vertically downward, and the speed can also be changed by yourself, the default is 100 mm per second.
 
 ```python
-bash ...
-# Send the initial point angle of the robot arm, the customized is 50,
-# it can be and modified, as long as the end is facing down mc.send_angles([0, -40, -130, 80, 0, 50], 50) 
-# Wait 3 seconds for the robot arm to move to the specified angle time.sleep(3) 
-# Get the current coordinates of the robot arm get_coords = speed mc.get_co ords() time.sleep(1.5) 
-# Save the parsed coordinates data_coords = [] 
-# Set the drawing speed to 100, and the speed range is 0~100 draw_speed = 100 ...
+...
+
+# Send the initial point angle of the robot arm, the speed is 50,
+# it can be customized and modified, as long as the end is facing down
+mc.send_angles([0, -40, -130, 80, 0, 50], 50)
+# Wait 3 seconds for the robot arm to move to the specified angle
+time.sleep(3)
+# Get the current coordinates of the robot arm
+get_coords = mc.get_coords()
+time.sleep(1.5)
+# Save the parsed coordinates
+data_coords = []
+# Set the drawing speed to 100, and the speed range is 0~100
+draw_speed = 100
+
+...
 
 ```

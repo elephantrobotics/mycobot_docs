@@ -10,7 +10,7 @@ Trajectory recording (including adaptive grippers) and playback can be realized.
 - 2. Copy the downloaded file to the robot system.
 - 3. Open the terminal and run the file:
 ```bash
-python drag_trial_teaching.py
+python3 drag_trial_teaching.py
 ```
 <img src="../../../resource\3-FunctionsAndApplications\6.developmentGuide\python\drag/drag.png" style="zoom:100%;" />
 

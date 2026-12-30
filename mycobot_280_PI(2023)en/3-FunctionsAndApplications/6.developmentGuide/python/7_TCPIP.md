@@ -17,17 +17,16 @@ TCP/IP transmission protocol, namely transmission control/network protocol, is a
 
 *Clone our project library:*`git clone https://github.com/elephantrobotics/pymycobot.git`
 
-*Found in the demo folder [Server_280.py](https://github.com/elephantrobotics/pymycobot/blob/main/demo/Server.py) file*
+*Found in the demo folder [Server_280.py](https://github.com/elephantrobotics/pymycobot/blob/main/demo/Server_280.py) file*
 
-Please change the parameters passed in the last line of MyCobotServer in the Server.py file according to your machine model.
+Please change the parameters passed in the last line of MyCobotServer in the Server_280.py file according to your machine model.
 
 - The default model is 280PI.
 - The default parameters are:
 - serial_num: /dev/ttyAMA0
 - baud: 1000000
 
-Use python to execute
-
+Run `python3 Server_280.py` on the Raspberry Pi.
 ### Case
 
 Run on the PC:

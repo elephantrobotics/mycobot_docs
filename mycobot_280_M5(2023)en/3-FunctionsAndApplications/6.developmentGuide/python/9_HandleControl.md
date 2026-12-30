@@ -59,8 +59,8 @@ import pygame
 import time
 from pymycobot import MyCobot280
 import threading
-# Change com7 to the actual port number detected by your computer
 
+# Replace COM7 with the actual serial port.
 mc = MyCobot280("com7", 115200)
 ...
 ```

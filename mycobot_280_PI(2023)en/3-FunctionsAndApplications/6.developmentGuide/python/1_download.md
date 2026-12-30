@@ -1,6 +1,6 @@
 # Environment setup
 
-pymycobot is a Python package for serial communication with myCobot, supporting Python2, Python3.5 and later versions. Before using pymycobot to control the robot arm, you need to build a Python environment. The following is a detailed description of Python download and installation.
+pymycobot is a Python package for serial communication with myCobot. This guide uses Python 3.10. Before using pymycobot to control the robot arm, you need to build a Python environment. The following is a detailed description of Python download and installation.
 
 The mycobot 280pi robot arm has a built-in python environment. You can write python code in the Ubuntu system of the 280pi, or you can write a python program in your own PC, and copy the written python program to the Ubuntu system of the robot arm with a USB flash drive for running.
 The python environment of the robot arm can be checked by the following method
@@ -8,14 +8,14 @@ The python environment of the robot arm can be checked by the following method
 **Check the python package:**
 
 Open the terminal, enter
-```python
-pip list
+```bash
+python3 -m pip list
 ```
 Then press the enter key to view all the packages currently installed in the python environment.
 
 Enter
-```python
-python --version
+```bash
+python3 --version
 ```
 in the terminal to query the python version currently used by the robot arm.
 
@@ -24,7 +24,7 @@ Enter python in the terminal, then press Enter. When `>>>` is displayed, it mean
 <img src="../../../resource\3-FunctionsAndApplications\6.developmentGuide\python\build/4.png" style="zoom: 70%;" />
 
 You can also use the nano command to create a python file. First open the terminal, enter
-```python
+```bash
 nano demo.py
 ```
 Then press Enter to create a python file named demo. Here demo is the file name of the created python file, you can change it to any name here. After pressing Enter, you will enter the code editing page, where you can write python program code.
@@ -36,8 +36,8 @@ Then press Enter to create a python file named demo. Here demo is the file name 
 After writing the Python program, press `ctrl+s` to save the edited program, and then press `ctrl+x` to exit the editor.
 
 In the open terminal, enter
-```python
-python demo.py
+```bash
+python3 demo.py
 ```
 to run the Python program you just wrote.
 
@@ -45,7 +45,7 @@ to run the Python program you just wrote.
 
 
 
-pymycobot is a Python package for serial communication with myCobot, supporting Python2, Python3.5 and later versions.
+pymycobot is a Python package for serial communication with myCobot. This guide uses Python 3.10.
 
 Before using pymycobot to control the robot arm, you need to build a Python environment. The following is a detailed description of Python download and installation.
 
@@ -191,28 +191,20 @@ After PyCharm is installed, enter the software and create the first program.
 * Firmware burning. Firmware refers to the device "driver" stored inside the device. Only through firmware can the operating system implement the operation of a specific machine according to the standard device driver. Different versions of the robot arm need to burn different firmware (refer to the **MyStudio**chapter).
 * **M5 version** The Basic at the bottom needs to burn minirobot. After the burning is completed, select the **Transponder** function (this function is used to receive and forward the instructions sent by the Basic at the bottom to perform the target action), click `Press A`, and the **Atom: OK** prompt message appears, which means success. In addition, the latest version of atomMain is burned in the Atom at the end of the M5 version. It is burned by default at the factory, and there is no need to burn it yourself.
 * **Pi \ jetsonnano version** The latest version of atomMain is burned in the Atom at the end. It is burned by default at the factory, and there is no need to burn it yourself.
-* pymycobot installation. Open a console terminal (shortcut Win+R, enter cmd to enter the terminal), and enter the following command:
+* pymycobot installation. Open a terminal on the robot, and enter the following command:
 
-```python
-pip install pymycobot --upgrade --user
+```bash
+python3 -m pip install --upgrade --user pymycobot
 ```
 
 <img src="../../../resource\3-FunctionsAndApplications\6.developmentGuide\python\build/pymycobotinstall.jpg" style="zoom: 67%;" />
 
-* Source code installation. Open a console terminal (shortcut Win+R, enter cmd to enter the terminal), enter the following command to install:
+* Source code installation. Open a terminal on the robot, enter the following command to install:
 
-```python
-git clone https://github.com/elephantrobotics/pymycobot.git <your-path>
-#Where <your-path> fills in your installation address, if not filled in, the current path is used by default
-
-cd <your-path>/pymycobot
-#Enter the pymycobot folder of the download package
-
-#Run one of the following commands according to your python version
-# Install
-python2 setup.py install
-# or
-python3 setup.py install
+```bash
+git clone https://github.com/elephantrobotics/pymycobot.git
+cd pymycobot
+python3 -m pip install .
 ```
 
 ## Simple use of Python
@@ -222,12 +214,12 @@ After the above preparations are completed, start to control the robot arm throu
 First, open the PyCharm you installed, create a new Python file, enter the following code, and import our library:
 
 ```python
-from pymycobot.pymycobot280 import MyCobot280
+from pymycobot.mycobot280 import MyCobot280
 ```
 
 **Note:**
 
-1. If you enter `from pymycobot.pymycobot280 import MyCobot280`, there is no red wavy line under the font, which proves that it has been successfully installed and can be used. If a red wavy line appears, you can refer to [**How ​​to install the API library** ](https://www.cnblogs.com/xiaoguan-bky/p/11184740.html), [**How ​​to call the API library**](https://jingyan.baidu.com/article/25648fc1e86917d191fd009d.html).
+1. If you enter `from pymycobot.mycobot280 import MyCobot280`, there is no red wavy line under the font, which proves that it has been successfully installed and can be used. If a red wavy line appears, you can refer to [**How ​​to install the API library** ](https://www.cnblogs.com/xiaoguan-bky/p/11184740.html), [**How ​​to call the API library**](https://jingyan.baidu.com/article/25648fc1e86917d191fd009d.html).
 
 2. If you do not want to install the API library through the above command, you can download the project to your local computer through the following github.
 
@@ -244,27 +236,24 @@ Create a new Python file in PyCharm and enter the following code to execute the 
 The following are the corresponding codes.
 
 ```python
-from pymycobot.mycobot280 import MyCobot280
+from pymycobot import MyCobot280
 import time
-#The above needs to be written at the beginning of the code, which means importing the project package
+# Import the required packages.
 
-# MyCobot280 class initialization requires two parameters: serial port and baud rate
+# MyCobot280 takes the serial port and baud rate.
 
-# Initialize a MyCobot280 object
-# The following is the object code for the Windows version
+# Create a MyCobot280 instance.
+# Connect to the Raspberry Pi.
 mc = MyCobot280("/dev/ttyAMA0", 1000000)
 
 i = 7
-# Loop 7 times
-  while i > 0:
-  mc.set_color(0,0,255) #Blue light on
-  time.sleep(2) #Wait 2 seconds
-  mc.set_color(255,0,0) #Red light on
-  time.sleep(2) #Wait 2 seconds
-  mc.set_color(0,255,0) #Green light on
-  time.sleep(2) #Wait 2 seconds
-  i -= 1
+# Repeat seven times.
+while i > 0:
+    mc.set_color(0,0,255)  # Turn on the blue LED.
+    time.sleep(2)  # Wait two seconds.
+    mc.set_color(255,0,0)  # Turn on the red LED.
+    time.sleep(2)  # Wait two seconds.
+    mc.set_color(0,255,0)  # Turn on the green LED.
+    time.sleep(2)  # Wait two seconds.
+    i -= 1
 ```
-
-
-
